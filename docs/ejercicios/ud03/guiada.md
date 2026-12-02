@@ -713,7 +713,7 @@ if ($id === false || $id < 1) {
 
 ### Paso 19 · El formulario, con los datos dentro
 
-Añade la plantilla HTML (y quita la línea de prueba del paso 19):
+Adapta el codigo a este nuevo:
 
 ```php
 <!DOCTYPE html>
