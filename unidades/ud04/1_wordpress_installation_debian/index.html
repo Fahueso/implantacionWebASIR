@@ -1,0 +1,2668 @@
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://fahueso.github.io/implantacionWebASIR/unidades/ud04/1_wordpress_installation_debian/">
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/camp.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Tema 1. Instalación de WordPress en un servidor Debian - Implantación de aplicaciones Web ASIR</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="black">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tema-1-instalacion-de-wordpress-en-un-servidor-debian" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../.." title="Implantación de aplicaciones Web ASIR" class="md-header__button md-logo" aria-label="Implantación de aplicaciones Web ASIR" data-md-component="logo">
+      
+  <img src="../../../assets/images/camp.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Implantación de aplicaciones Web ASIR
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tema 1. Instalación de WordPress en un servidor Debian
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="black" data-md-color-accent="black"  aria-label="Modo oscuro"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Modo oscuro" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="black" data-md-color-accent="black"  aria-label="Modo claro"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Modo claro" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l137.3-137.4c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Fahueso/implantacionWebASIR" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Fahueso/implantacionWebASIR
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Pestañas" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../ud01a/" class="md-tabs__link">
+          
+  
+  
+  Unidades
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../ejercicios/ud01/metodos/" class="md-tabs__link">
+          
+  
+  
+  Ejercicios
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../recursos/hoja/" class="md-tabs__link">
+          
+  
+  
+  Recursos
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Inicio
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Implantación de aplicaciones Web ASIR" class="md-nav__button md-logo" aria-label="Implantación de aplicaciones Web ASIR" data-md-component="logo">
+      
+  <img src="../../../assets/images/camp.png" alt="logo">
+
+    </a>
+    Implantación de aplicaciones Web ASIR
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Fahueso/implantacionWebASIR" title="Ir al repositorio" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Fahueso/implantacionWebASIR
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unidades
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Unidades
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud01a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1 - Aplicaciones web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud01b/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1 - Entornos de Desarrollo y Servidores Web
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud01c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1 - El Motor de Aplicación y la Base de Datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud02a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Repaso lenguaje de Marcas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud02b/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - El lado del servidor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud02c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - PHP programación del lado del servidor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03a/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Introducción a las Aplicaciones Dinámicas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03b/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Conexión a MariaDB desde PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03c/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Recuperación de Datos mediante SELECT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03d/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Sentencias Preparadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Inserción de Registros mediante Sentencias Preparadas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03f/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Modificación y Eliminación de Registros
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03g/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Consultas Multitabla y JOIN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ud03h/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Gestión de Credenciales y Configuración
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo_a_empresa.sql/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Anexo A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../anexo_a_errores_frecuentes.md" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Anexo B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ejercicios
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Ejercicios
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud01/metodos/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1 - Metodos HTTP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud01/python/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1 - Cliente Servidor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud01/ajax/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD1 - Ajax
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud02/introduccion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Introducción PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud02/sintaxis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Sintaxis PHP y Estructuras
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud02/funciones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Funciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud02/avanzado/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Sesiones y autenticación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud02/proyecto1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Miniproyecto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud02/preparaExamen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Preparaexamen
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../ejercicios/ud03/guiada/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD3 - Practica guiada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recursos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recursos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../recursos/hoja/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UD2 - Resumen PHP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-preparativos-iniciales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Preparativos iniciales
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Preparativos iniciales">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11-verificacion-del-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Verificación del entorno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12-paquetes-y-extensiones-necesarios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Paquetes y extensiones necesarios
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#13-creacion-de-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Creación de la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#14-por-que-no-usar-el-usuario-root-de-mysql" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 ¿Por qué no usar el usuario root de MySQL?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-descarga-e-instalacion-de-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Descarga e instalación de WordPress
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Descarga e instalación de WordPress">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-descarga-y-colocacion-de-los-archivos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Descarga y colocación de los archivos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-configuracion-de-permisos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 Configuración de permisos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-configuracion-de-wp-configphp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Configuración de wp-config.php
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-habilitar-mod_rewrite-enlaces-permanentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Habilitar mod_rewrite (enlaces permanentes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-virtualhost-y-servername-recomendado" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 VirtualHost y ServerName (recomendado)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-configuracion-en-el-navegador" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Configuración en el navegador
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-post-instalacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Post-instalación
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Post-instalación">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-configuracion-basica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Configuración básica
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Seguridad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-copias-de-seguridad" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Copias de seguridad
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-mantenimiento-y-actualizaciones" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Mantenimiento y actualizaciones
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-verificacion-final-checklist" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Verificación final (checklist)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-solucion-de-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Solución de problemas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-anexo-a-despliegue-en-xampp-entorno-local" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Anexo A. Despliegue en XAMPP (entorno local)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Anexo A. Despliegue en XAMPP (entorno local)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#71-preparar-el-entorno" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.1 Preparar el entorno
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#72-crear-la-base-de-datos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.2 Crear la base de datos
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#73-instalar-wordpress" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.3 Instalar WordPress
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-ajustes-especificos-de-xampp-que-suelen-dar-problemas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Ajustes específicos de XAMPP que suelen dar problemas
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-anexo-b-despliegue-con-docker-compose" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Anexo B. Despliegue con Docker Compose
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Anexo B. Despliegue con Docker Compose">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-crear-el-archivo-env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 Crear el archivo .env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-crear-docker-composeyml" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 Crear docker-compose.yml
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-arrancar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 Arrancar
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84-acceder-y-terminar-la-instalacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 Acceder y terminar la instalación
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#85-detener-reiniciar-y-destruir" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.5 Detener, reiniciar y destruir
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#86-notas-para-un-despliegue-real-con-docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.6 Notas para un despliegue real con Docker
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-chuleta-de-comandos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Chuleta de comandos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-ejercicios-propuestos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Ejercicios propuestos
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="tema-1-instalacion-de-wordpress-en-un-servidor-debian">Tema 1. Instalación de WordPress en un servidor Debian</h1>
+<p>Instalación de WordPress sobre un servidor Debian con la pila <strong>Apache + PHP + MySQL/MariaDB</strong> ya instalada. Se incluyen además dos anexos con las alternativas habituales de desarrollo: <strong>XAMPP</strong> (local en Windows/Linux) y <strong>Docker Compose</strong> (entorno reproducible).</p>
+<h2 id="1-preparativos-iniciales">1. Preparativos iniciales</h2>
+<h3 id="11-verificacion-del-entorno">1.1 Verificación del entorno</h3>
+<p>Comprueba que los tres servicios están funcionando <strong>antes</strong> de tocar nada:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-1">1</a></span>
+<span class="normal"><a href="#__codelineno-0-2">2</a></span>
+<span class="normal"><a href="#__codelineno-0-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>apache2<span class="w">     </span><span class="c1"># Apache activo</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2"></a>php<span class="w"> </span>-v<span class="w">                            </span><span class="c1"># versión de PHP y extensiones cargadas</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>mysql<span class="w">       </span><span class="c1"># o "mariadb"; en MariaDB ambos nombres valen</span>
+</code></pre></div></td></tr></table></div>
+<p>Si alguno no está instalado, instálalo primero:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
+<span class="normal"><a href="#__codelineno-1-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-1-2" name="__codelineno-1-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>apache2<span class="w"> </span>php<span class="w"> </span>mysql-server<span class="w">   </span><span class="c1"># en Debian, mysql-server = MariaDB</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="12-paquetes-y-extensiones-necesarios">1.2 Paquetes y extensiones necesarios</h3>
+<p>WordPress necesita varias extensiones de PHP (acceso a MySQL, manipulación de imágenes, XML, compresión…). Instálalas junto con <code>unzip</code> y <code>curl</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-2-1">1</a></span>
+<span class="normal"><a href="#__codelineno-2-2">2</a></span>
+<span class="normal"><a href="#__codelineno-2-3">3</a></span>
+<span class="normal"><a href="#__codelineno-2-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update
+<a id="__codelineno-2-2" name="__codelineno-2-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3"></a><span class="w">  </span>libapache2-mod-php<span class="w"> </span>php-mysql<span class="w"> </span>php-curl<span class="w"> </span>php-gd<span class="w"> </span>php-xml<span class="w"> </span>php-mbstring<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="w">  </span>php-zip<span class="w"> </span>php-intl<span class="w"> </span>php-imagick<span class="w"> </span>unzip<span class="w"> </span>curl
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><code>libapache2-mod-php</code> instala la versión de PHP por defecto del repositorio (8.2 en Debian 12). Si prefieres fijarla: <code>sudo apt install libapache2-mod-php8.2</code>.</li>
+<li><code>php-imagick</code> es opcional (procesado avanzado de imágenes); si no está en tu repositorio puedes omitirlo sin problema.</li>
+<li>Opcional pero recomendable para rendimiento: <code>sudo apt install php-opcache &amp;&amp; sudo phpenmod opcache</code>.</li>
+</ul>
+<p>Comprueba que Apache ha cargado el módulo de PHP y reinícialo:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-3-1">1</a></span>
+<span class="normal"><a href="#__codelineno-3-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1"></a>apache2ctl<span class="w"> </span>-M<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>php<span class="w">          </span><span class="c1"># debe aparecer php_module (o php8.2_module)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+<h3 id="13-creacion-de-la-base-de-datos">1.3 Creación de la base de datos</h3>
+<p>Con <code>sudo</code>, el usuario <code>root</code> de MariaDB entra por socket y <strong>no pide contraseña</strong>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-4-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1"></a>sudo<span class="w"> </span>mysql
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-5-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-5-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-5-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-5-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-5-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-5-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-5-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-5-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-5-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-5-10">10</a></span>
+<span class="normal"><a href="#__codelineno-5-11">11</a></span>
+<span class="normal"><a href="#__codelineno-5-12">12</a></span>
+<span class="normal"><a href="#__codelineno-5-13">13</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1">-- 1) Base de datos con soporte completo de Unicode (emojis incluidos)</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">DATABASE</span><span class="w"> </span><span class="n">wordpress</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">  </span><span class="nb">CHARACTER</span><span class="w"> </span><span class="k">SET</span><span class="w"> </span><span class="n">utf8mb4</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="w">  </span><span class="k">COLLATE</span><span class="w"> </span><span class="n">utf8mb4_unicode_ci</span><span class="p">;</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5"></a>
+<a id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="c1">-- 2) Usuario dedicado, accesible solo desde el propio servidor</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="k">CREATE</span><span class="w"> </span><span class="k">USER</span><span class="w"> </span><span class="s1">'wordpressuser'</span><span class="o">@</span><span class="s1">'localhost'</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="w">  </span><span class="n">IDENTIFIED</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="s1">'TU_CLAVE_SEGURA'</span><span class="p">;</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9"></a>
+<a id="__codelineno-5-10" name="__codelineno-5-10"></a><span class="c1">-- 3) Permisos limitados a esta base de datos</span>
+<a id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="k">GRANT</span><span class="w"> </span><span class="k">ALL</span><span class="w"> </span><span class="k">PRIVILEGES</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">wordpress</span><span class="p">.</span><span class="o">*</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="s1">'wordpressuser'</span><span class="o">@</span><span class="s1">'localhost'</span><span class="p">;</span>
+<a id="__codelineno-5-12" name="__codelineno-5-12"></a>
+<a id="__codelineno-5-13" name="__codelineno-5-13"></a><span class="n">EXIT</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p>Comprobaciones útiles:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-6-1">1</a></span>
+<span class="normal"><a href="#__codelineno-6-2">2</a></span>
+<span class="normal"><a href="#__codelineno-6-3">3</a></span>
+<span class="normal"><a href="#__codelineno-6-4">4</a></span>
+<span class="normal"><a href="#__codelineno-6-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1"># ¿Puede el usuario conectarse con su contraseña?</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2"></a>mysql<span class="w"> </span>-u<span class="w"> </span>wordpressuser<span class="w"> </span>-p<span class="w"> </span>-e<span class="w"> </span><span class="s2">"SHOW DATABASES;"</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3"></a>
+<a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="c1"># Cotejamiento real de la base de datos</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5"></a>mysql<span class="w"> </span>-u<span class="w"> </span>wordpressuser<span class="w"> </span>-p<span class="w"> </span>-e<span class="w"> </span><span class="s2">"SELECT @@character_set_database, @@collation_database;"</span><span class="w"> </span>wordpress
+</code></pre></div></td></tr></table></div>
+<blockquote>
+<p><strong>Detalles que suelen preguntarse en el examen</strong>
+- <code>utf8mb4</code> es el juego de caracteres completo (4 bytes); el antiguo <code>utf8</code> de MySQL era en realidad <code>utf8mb3</code> y no admite emojis.
+- <code>FLUSH PRIVILEGES</code> <strong>no es necesario</strong> después de un <code>GRANT</code>: se aplica de inmediato. Solo hace falta si modificas las tablas de permisos con <code>INSERT</code>/<code>UPDATE</code> directos. Se mantiene en muchos apuntes por tradición.
+- En MySQL 8 puede aparecer el error <code>Plugin 'caching_sha2_password' cannot be loaded</code> si el cliente es antiguo; se resuelve con <code>ALTER USER 'wordpressuser'@'localhost' IDENTIFIED WITH mysql_native_password BY 'TU_CLAVE_SEGURA';</code>.</p>
+</blockquote>
+<h3 id="14-por-que-no-usar-el-usuario-root-de-mysql">1.4 ¿Por qué no usar el usuario <code>root</code> de MySQL?</h3>
+<p>Usar <code>root</code> para una aplicación como WordPress es un riesgo de seguridad importante:</p>
+<ul>
+<li><strong>Exposición de privilegios.</strong> Si un atacante consigue ejecutar SQL a través de una vulnerabilidad de WordPress o de un plugin, con <code>root</code> obtendría control sobre <strong>todas</strong> las bases de datos del servidor, incluida la posibilidad de leer o escribir archivos en disco.</li>
+<li><strong>Buenas prácticas de seguridad.</strong> Un usuario con permisos limitados a su propia base de datos reduce drásticamente el impacto de una intrusión: el daño queda acotado y es reversible con una copia de seguridad.</li>
+<li><strong>Separación de responsabilidades.</strong> Un usuario por aplicación facilita la gestión de permisos, la rotación de contraseñas y la auditoría de accesos.</li>
+<li><strong>Trazabilidad.</strong> Los registros de conexiones y consultas identifican qué aplicación hizo qué.</li>
+</ul>
+<p>En resumen: usuario dedicado, contraseña propia y permisos mínimos (<code>GRANT ALL</code> <strong>solo</strong> sobre <code>wordpress.*</code>, nunca <code>ON *.*</code>).</p>
+<hr />
+<h2 id="2-descarga-e-instalacion-de-wordpress">2. Descarga e instalación de WordPress</h2>
+<h3 id="21-descarga-y-colocacion-de-los-archivos">2.1 Descarga y colocación de los archivos</h3>
+<p>Trabaja en un directorio temporal y mueve el contenido después, para no dejar el sitio a medio escribir:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-7-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-7-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-7-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-7-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-7-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-7-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-7-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-7-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-7-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-7-10">10</a></span>
+<span class="normal"><a href="#__codelineno-7-11">11</a></span>
+<span class="normal"><a href="#__codelineno-7-12">12</a></span>
+<span class="normal"><a href="#__codelineno-7-13">13</a></span>
+<span class="normal"><a href="#__codelineno-7-14">14</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="c1"># 1) Descarga en /tmp (-L sigue redirecciones)</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="nb">cd</span><span class="w"> </span>/tmp
+<a id="__codelineno-7-3" name="__codelineno-7-3"></a>curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>latest.zip<span class="w"> </span>https://wordpress.org/latest.zip
+<a id="__codelineno-7-4" name="__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="c1"># 2) Descomprime: crea la carpeta /tmp/wordpress</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6"></a>rm<span class="w"> </span>-rf<span class="w"> </span>/tmp/wordpress
+<a id="__codelineno-7-7" name="__codelineno-7-7"></a>unzip<span class="w"> </span>latest.zip
+<a id="__codelineno-7-8" name="__codelineno-7-8"></a>
+<a id="__codelineno-7-9" name="__codelineno-7-9"></a><span class="c1"># 3) Elimina la página por defecto de Apache</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10"></a><span class="c1">#    (si no, Apache sirve index.html antes que index.php)</span>
+<a id="__codelineno-7-11" name="__codelineno-7-11"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/www/html/index.html
+<a id="__codelineno-7-12" name="__codelineno-7-12"></a>
+<a id="__codelineno-7-13" name="__codelineno-7-13"></a><span class="c1"># 4) Copia TODO el contenido, incluidos los archivos ocultos (.htaccess)</span>
+<a id="__codelineno-7-14" name="__codelineno-7-14"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/tmp/wordpress/.<span class="w"> </span>/var/www/html/
+</code></pre></div></td></tr></table></div>
+<blockquote>
+<p><strong>Corrección importante:</strong> <code>sudo mv wordpress/* /var/www/html/</code> <strong>no</strong> traslada los archivos ocultos, porque el glob <code>*</code> no los incluye. De ahí el clásico <code>.htaccess</code> que «desaparece» al copiar. Usa <code>cp -a origen/. destino/</code> (el <code>/.</code> al final significa «el contenido de», ocultos incluidos).</p>
+</blockquote>
+<p>Para instalar una versión concreta en lugar de la última:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-8-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1"></a>curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>latest.zip<span class="w"> </span>https://wordpress.org/wordpress-6.7.1.zip
+</code></pre></div></td></tr></table></div>
+<h3 id="22-configuracion-de-permisos">2.2 Configuración de permisos</h3>
+<p>Regla general: <strong>directorios 755, archivos 644</strong>, propietario <code>www-data</code> (el usuario con el que corre Apache). Nunca <code>777</code>.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-9-1">1</a></span>
+<span class="normal"><a href="#__codelineno-9-2">2</a></span>
+<span class="normal"><a href="#__codelineno-9-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/html/
+<a id="__codelineno-9-2" name="__codelineno-9-2"></a>sudo<span class="w"> </span>find<span class="w"> </span>/var/www/html<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3"></a>sudo<span class="w"> </span>find<span class="w"> </span>/var/www/html<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+</code></pre></div></td></tr></table></div>
+<p>Verificación:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-10-1">1</a></span>
+<span class="normal"><a href="#__codelineno-10-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span><span class="nb">test</span><span class="w"> </span>-r<span class="w"> </span>/var/www/html/index.php<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"PHP legible por www-data"</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2"></a>ls<span class="w"> </span>-ld<span class="w"> </span>/var/www/html<span class="w"> </span>/var/www/html/wp-content
+</code></pre></div></td></tr></table></div>
+<p><code>wp-content/uploads</code> lo crea y gestiona WordPress durante la instalación; no hace falta crearlo a mano.</p>
+<h3 id="23-configuracion-de-wp-configphp">2.3 Configuración de <code>wp-config.php</code></h3>
+<p><strong>1. Copia la plantilla:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-11-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1"></a>sudo<span class="w"> </span>cp<span class="w"> </span>/var/www/html/wp-config-sample.php<span class="w"> </span>/var/www/html/wp-config.php
+</code></pre></div></td></tr></table></div>
+<p><strong>2. Edita los datos de conexión:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-12-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/var/www/html/wp-config.php
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-13-1">1</a></span>
+<span class="normal"><a href="#__codelineno-13-2">2</a></span>
+<span class="normal"><a href="#__codelineno-13-3">3</a></span>
+<span class="normal"><a href="#__codelineno-13-4">4</a></span>
+<span class="normal"><a href="#__codelineno-13-5">5</a></span>
+<span class="normal"><a href="#__codelineno-13-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="x">define( 'DB_NAME',     'wordpress' );</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2"></a><span class="x">define( 'DB_USER',     'wordpressuser' );</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3"></a><span class="x">define( 'DB_PASSWORD', 'TU_CLAVE_SEGURA' );</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4"></a><span class="x">define( 'DB_HOST',     'localhost' );</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5"></a><span class="x">define( 'DB_CHARSET',  'utf8mb4' );</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6"></a><span class="x">define( 'DB_COLLATE',  '' );</span>
+</code></pre></div></td></tr></table></div>
+<p><code>DB_HOST</code> es <code>localhost</code> porque la base de datos está en la misma máquina (MariaDB escucha en el socket Unix). Solo sería <code>127.0.0.1:3306</code> o una IP si el motor estuviera en otro servidor.</p>
+<p><strong>3. Sustituye las claves de seguridad</strong> (<code>AUTH_KEY</code>, <code>SECURE_AUTH_KEY</code>, <code>LOGGED_IN_KEY</code>, <code>NONCE_KEY</code>, <code>AUTH_SALT</code>, <code>SECURE_AUTH_SALT</code>, <code>LOGGED_IN_SALT</code>, <code>NONCE_SALT</code>) por valores únicos. Genera un bloque nuevo en:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-14-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1"></a>https://api.wordpress.org/secret-key/1.1/salt/
+</code></pre></div></td></tr></table></div>
+<p>y pégalo completo en sustitución del bloque de ejemplo. Estas claves firman las cookies de sesión: si son públicas o iguales en varios sitios, cualquiera puede falsificar una sesión de administrador.</p>
+<p><strong>4. Restringe el acceso al archivo</strong>, porque contiene credenciales:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-15-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/var/www/html/wp-config.php
+</code></pre></div></td></tr></table></div>
+<p>Con propietario <code>www-data:www-data</code> y modo <code>640</code>, Apache puede leerlo y «otros» no. Opción más estricta (WordPress no podrá modificar su propia configuración):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-16-1">1</a></span>
+<span class="normal"><a href="#__codelineno-16-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1"></a>sudo<span class="w"> </span>chown<span class="w"> </span>root:www-data<span class="w"> </span>/var/www/html/wp-config.php
+<a id="__codelineno-16-2" name="__codelineno-16-2"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/var/www/html/wp-config.php
+</code></pre></div></td></tr></table></div>
+<p><strong>5. (Opcional) Ajustes recomendados en producción.</strong> Añade al final del archivo, antes de <code>/* That's all, stop editing! */</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-17-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-17-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-17-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-17-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-17-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-17-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-17-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-17-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-17-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-17-10">10</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="x">// Desactiva el editor de archivos del panel (evita RCE vía admin comprometido)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="x">define( 'DISALLOW_FILE_EDIT', true );</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3"></a><span class="x">// Evita que se instalen temas/plugins desde el panel sin revisión</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4"></a><span class="x">// define( 'DISALLOW_FILE_MODS', true );</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5"></a><span class="x">// Fuerza conexiones directas al sistema de archivos (sin pedir FTP)</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6"></a><span class="x">define( 'FS_METHOD', 'direct' );</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7"></a><span class="x">// Depuración SOLO en desarrollo, nunca en producción</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8"></a><span class="x">// define( 'WP_DEBUG', true );</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9"></a><span class="x">// define( 'WP_DEBUG_LOG', true );</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10"></a><span class="x">// define( 'WP_DEBUG_DISPLAY', false );</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="24-habilitar-mod_rewrite-enlaces-permanentes">2.4 Habilitar <code>mod_rewrite</code> (enlaces permanentes)</h3>
+<p>Sin este paso, los enlaces permanentes del apartado 4.1 devolverán <strong>404</strong>.</p>
+<p><strong>1. Activa el módulo:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-18-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1"></a>sudo<span class="w"> </span>a2enmod<span class="w"> </span>rewrite
+</code></pre></div></td></tr></table></div>
+<p><strong>2. Permite el uso de <code>.htaccess</code></strong> en el directorio de WordPress. Debian trae <code>AllowOverride None</code> para <code>/var/www/</code> en <code>apache2.conf</code>, así que hay que abrir una excepción para <code>/var/www/html/</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-19-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/conf-available/wordpress.conf
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-20-1">1</a></span>
+<span class="normal"><a href="#__codelineno-20-2">2</a></span>
+<span class="normal"><a href="#__codelineno-20-3">3</a></span>
+<span class="normal"><a href="#__codelineno-20-4">4</a></span>
+<span class="normal"><a href="#__codelineno-20-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="nt">&lt;Directory</span><span class="w"> </span><span class="s">/var/www/html/</span><span class="nt">&gt;</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2"></a><span class="w">    </span><span class="nb">Options</span><span class="w"> </span>-Indexes
+<a id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="w">    </span><span class="nb">AllowOverride</span><span class="w"> </span><span class="k">All</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="w">    </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>granted
+<a id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="nt">&lt;/Directory&gt;</span>
+</code></pre></div></td></tr></table></div>
+<p><code>Require all granted</code> es imprescindible si este bloque se aplica a un directorio que no esté ya autorizado; <code>Options -Indexes</code> evita que se pueda listar el contenido de carpetas sin <code>index</code>.</p>
+<p><strong>3. Actívalo, comprueba la sintaxis y reinicia:</strong></p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-21-1">1</a></span>
+<span class="normal"><a href="#__codelineno-21-2">2</a></span>
+<span class="normal"><a href="#__codelineno-21-3">3</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1"></a>sudo<span class="w"> </span>a2enconf<span class="w"> </span>wordpress
+<a id="__codelineno-21-2" name="__codelineno-21-2"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest<span class="w">     </span><span class="c1"># debe responder: Syntax OK</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+<p><strong>4. Verifica</strong> que la directiva se ha aplicado:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-22-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1"></a>apache2ctl<span class="w"> </span>-t<span class="w"> </span>-D<span class="w"> </span>DUMP_RUN_CFG<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-A2<span class="w"> </span>html
+</code></pre></div></td></tr></table></div>
+<h3 id="25-virtualhost-y-servername-recomendado">2.5 VirtualHost y <code>ServerName</code> (recomendado)</h3>
+<p>Servir el sitio con un dominio propio en lugar de con la IP evita problemas de redirecciones y de cookies, y es obligatorio si vas a usar HTTPS.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-23-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1"></a>sudo<span class="w"> </span>nano<span class="w"> </span>/etc/apache2/sites-available/wordpress.conf
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-24-1">1</a></span>
+<span class="normal"><a href="#__codelineno-24-2">2</a></span>
+<span class="normal"><a href="#__codelineno-24-3">3</a></span>
+<span class="normal"><a href="#__codelineno-24-4">4</a></span>
+<span class="normal"><a href="#__codelineno-24-5">5</a></span>
+<span class="normal"><a href="#__codelineno-24-6">6</a></span>
+<span class="normal"><a href="#__codelineno-24-7">7</a></span>
+<span class="normal"><a href="#__codelineno-24-8">8</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="nt">&lt;VirtualHost</span><span class="w"> </span><span class="s">*:80</span><span class="nt">&gt;</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2"></a><span class="w">    </span><span class="nb">ServerName</span><span class="w"> </span>TU_DOMINIO
+<a id="__codelineno-24-3" name="__codelineno-24-3"></a><span class="w">    </span><span class="nb">ServerAlias</span><span class="w"> </span>www.TU_DOMINIO
+<a id="__codelineno-24-4" name="__codelineno-24-4"></a><span class="w">    </span><span class="nb">DocumentRoot</span><span class="w"> </span><span class="sx">/var/www/html</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5"></a>
+<a id="__codelineno-24-6" name="__codelineno-24-6"></a><span class="w">    </span><span class="nb">ErrorLog</span><span class="w">  </span>${APACHE_LOG_DIR}/wordpress_error.log
+<a id="__codelineno-24-7" name="__codelineno-24-7"></a><span class="w">    </span><span class="nb">CustomLog</span><span class="w"> </span>${APACHE_LOG_DIR}/wordpress_access.log<span class="w"> </span>combined
+<a id="__codelineno-24-8" name="__codelineno-24-8"></a><span class="nt">&lt;/VirtualHost&gt;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-25-1">1</a></span>
+<span class="normal"><a href="#__codelineno-25-2">2</a></span>
+<span class="normal"><a href="#__codelineno-25-3">3</a></span>
+<span class="normal"><a href="#__codelineno-25-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>wordpress
+<a id="__codelineno-25-2" name="__codelineno-25-2"></a>sudo<span class="w"> </span>a2dissite<span class="w"> </span><span class="m">000</span>-default<span class="w">      </span><span class="c1"># opcional: desactiva el sitio por defecto</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+<a id="__codelineno-25-4" name="__codelineno-25-4"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+<p>Comprueba qué sitios y puertos está sirviendo Apache:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-26-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1"></a>apache2ctl<span class="w"> </span>-S
+</code></pre></div></td></tr></table></div>
+<blockquote>
+<p>Si cambias el <code>DocumentRoot</code>, recuerda actualizar también la ruta de <code>&lt;Directory&gt;</code> del apartado 2.4.</p>
+</blockquote>
+<hr />
+<h2 id="3-configuracion-en-el-navegador">3. Configuración en el navegador</h2>
+<p><strong>1.</strong> Accede al servidor:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-27-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1"></a>http://TU_DOMINIO
+</code></pre></div></td></tr></table></div>
+<p>(o <code>http://192.168.1.50</code>, la IP del servidor).</p>
+<p><strong>2.</strong> Completa el asistente de instalación de WordPress:</p>
+<ul>
+<li>Selecciona el idioma.
+  <img alt="Paso 1 del asistente: selección del idioma de instalación" src="../image.png" /></li>
+<li>Introduce el título del sitio, el nombre de usuario administrador, una contraseña robusta y el correo electrónico.
+  <img alt="Paso 2 del asistente: datos del sitio y de la cuenta de administrador" src="../image-1.png" /></li>
+<li>Pulsa «Instalar WordPress».</li>
+</ul>
+<p><strong>3.</strong> Si en lugar del asistente aparece la pantalla «Ya has instalado WordPress» o la web por defecto de Apache, revisa la sección 6 (Solución de problemas).</p>
+<blockquote>
+<p><strong>Recomendación:</strong> no uses <code>admin</code> como nombre de usuario (es el primero que prueban los ataques de fuerza bruta) y guarda la contraseña en un gestor de contraseñas.</p>
+</blockquote>
+<hr />
+<h2 id="4-post-instalacion">4. Post-instalación</h2>
+<h3 id="41-configuracion-basica">4.1 Configuración básica</h3>
+<ul>
+<li>Inicia sesión en <code>http://TU_DOMINIO/wp-admin</code> con las credenciales creadas en el asistente.
+  <img alt="Formulario de acceso al panel de administración" src="../image-2.png" /></li>
+<li>Ajusta los <strong>enlaces permanentes</strong> en <em>Ajustes &gt; Enlaces permanentes</em>. La opción «Nombre de la entrada» es la más habitual; requiere <code>mod_rewrite</code> (apartado 2.4). Si al guardar no se puede escribir <code>.htaccess</code>, WordPress te mostrará las reglas para pegarlas a mano.
+  <img alt="Ajustes &gt; Enlaces permanentes con la estructura /entrada/ seleccionada" src="../image-3.png" /></li>
+<li>Revisa <em>Ajustes &gt; Generales</em> (zona horaria, formato de fecha, visibilidad en buscadores) y <em>Ajustes &gt; Comentarios</em>.</li>
+<li>Instala los plugins imprescindibles desde <em>Plugins &gt; Añadir nuevo</em>.
+  <img alt="Pantalla de plugins con el buscador de plugins nuevos" src="../image-4.png" /></li>
+<li>Crea la estructura de menús, borra la entrada y la página de ejemplo, y elimina los temas que no uses.</li>
+</ul>
+<h3 id="42-seguridad">4.2 Seguridad</h3>
+<p><strong>1. Archivos que revelan la versión instalada.</strong> Bórralos y/o bloquéalos desde Apache:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-28-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1"></a>sudo<span class="w"> </span>rm<span class="w"> </span>-f<span class="w"> </span>/var/www/html/readme.html<span class="w"> </span>/var/www/html/license.txt
+</code></pre></div></td></tr></table></div>
+<p>WordPress los vuelve a crear en cada actualización del núcleo, así que además conviene bloquearlos a nivel de servidor:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-29-1">1</a></span>
+<span class="normal"><a href="#__codelineno-29-2">2</a></span>
+<span class="normal"><a href="#__codelineno-29-3">3</a></span>
+<span class="normal"><a href="#__codelineno-29-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="c"># /etc/apache2/conf-available/wordpress-hardening.conf</span>
+<a id="__codelineno-29-2" name="__codelineno-29-2"></a><span class="nt">&lt;FilesMatch</span><span class="w"> </span><span class="s">"^(wp-config\.php|readme\.html|license\.txt|xmlrpc\.php)$"</span><span class="nt">&gt;</span>
+<a id="__codelineno-29-3" name="__codelineno-29-3"></a><span class="w">    </span><span class="nb">Require</span><span class="w"> </span><span class="k">all</span><span class="w"> </span>denied
+<a id="__codelineno-29-4" name="__codelineno-29-4"></a><span class="nt">&lt;/FilesMatch&gt;</span>
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-30-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1"></a>sudo<span class="w"> </span>a2enconf<span class="w"> </span>wordpress-hardening<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>reload<span class="w"> </span>apache2
+</code></pre></div></td></tr></table></div>
+<p>Bloquear <code>xmlrpc.php</code> es buena idea salvo que uses la app móvil de WordPress o Jetpack.</p>
+<p><strong>2. HTTPS (imprescindible en producción).</strong> Con un dominio público apuntando al servidor:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-31-1">1</a></span>
+<span class="normal"><a href="#__codelineno-31-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1"></a>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>certbot<span class="w"> </span>python3-certbot-apache
+<a id="__codelineno-31-2" name="__codelineno-31-2"></a>sudo<span class="w"> </span>certbot<span class="w"> </span>--apache
+</code></pre></div></td></tr></table></div>
+<p>Certbot instala el certificado, crea el VirtualHost <code>:443</code> y configura la renovación automática (<code>systemctl list-timers | grep certbot</code>). Después, actualiza las URL del sitio en <em>Ajustes &gt; Generales</em> a <code>https://</code> para evitar redirecciones y contenido mixto.</p>
+<p><strong>3. Actualizaciones y plugins.</strong></p>
+<ul>
+<li>Mantén el núcleo, los temas y los plugins actualizados (<em>Escritorio &gt; Actualizaciones</em>).</li>
+<li>Instala un plugin de seguridad (Wordfence, Solid Security) y otro de copias de seguridad.</li>
+<li>Limita los intentos de acceso y activa la autenticación en dos pasos para el administrador.</li>
+<li>Elimina los plugins y temas que no estés usando: el código desactivado también se puede explotar.</li>
+</ul>
+<p><strong>4. Endurecimiento adicional (opcional).</strong> Cabeceras de seguridad con <code>mod_headers</code>:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-32-1">1</a></span>
+<span class="normal"><a href="#__codelineno-32-2">2</a></span>
+<span class="normal"><a href="#__codelineno-32-3">3</a></span>
+<span class="normal"><a href="#__codelineno-32-4">4</a></span>
+<span class="normal"><a href="#__codelineno-32-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="nt">&lt;IfModule</span><span class="w"> </span><span class="s">mod_headers.c</span><span class="nt">&gt;</span>
+<a id="__codelineno-32-2" name="__codelineno-32-2"></a><span class="w">    </span><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>X-Content-Type-Options<span class="w"> </span><span class="s2">"nosniff"</span>
+<a id="__codelineno-32-3" name="__codelineno-32-3"></a><span class="w">    </span><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>X-Frame-Options<span class="w"> </span><span class="s2">"SAMEORIGIN"</span>
+<a id="__codelineno-32-4" name="__codelineno-32-4"></a><span class="w">    </span><span class="nb">Header</span><span class="w"> </span>always<span class="w"> </span>set<span class="w"> </span>Referrer-Policy<span class="w"> </span><span class="s2">"strict-origin-when-cross-origin"</span>
+<a id="__codelineno-32-5" name="__codelineno-32-5"></a><span class="nt">&lt;/IfModule&gt;</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="43-copias-de-seguridad">4.3 Copias de seguridad</h3>
+<p>Una copia de seguridad de WordPress son <strong>dos</strong> cosas: la base de datos y los archivos (<code>wp-content</code>, sobre todo subidas y configuración de plugins). Opciones:</p>
+<ul>
+<li><strong>Plugin:</strong> UpdraftPlus o Duplicator, con envío a almacenamiento externo (S3, Drive, FTP).</li>
+<li><strong>Script propio</strong> con <code>mysqldump</code> + <code>tar</code>, guardando fuera del servidor:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-33-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-33-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-33-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-33-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-33-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-33-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-33-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-33-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-33-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-33-10">10</a></span>
+<span class="normal"><a href="#__codelineno-33-11">11</a></span>
+<span class="normal"><a href="#__codelineno-33-12">12</a></span>
+<span class="normal"><a href="#__codelineno-33-13">13</a></span>
+<span class="normal"><a href="#__codelineno-33-14">14</a></span>
+<span class="normal"><a href="#__codelineno-33-15">15</a></span>
+<span class="normal"><a href="#__codelineno-33-16">16</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="ch">#!/usr/bin/env bash</span>
+<a id="__codelineno-33-2" name="__codelineno-33-2"></a><span class="c1"># /usr/local/bin/backup-wordpress.sh</span>
+<a id="__codelineno-33-3" name="__codelineno-33-3"></a><span class="nb">set</span><span class="w"> </span>-euo<span class="w"> </span>pipefail
+<a id="__codelineno-33-4" name="__codelineno-33-4"></a><span class="nv">FECHA</span><span class="o">=</span><span class="k">$(</span>date<span class="w"> </span>+%F<span class="k">)</span>
+<a id="__codelineno-33-5" name="__codelineno-33-5"></a><span class="nv">DESTINO</span><span class="o">=</span>/var/backups/wordpress
+<a id="__codelineno-33-6" name="__codelineno-33-6"></a>mkdir<span class="w"> </span>-p<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span>
+<a id="__codelineno-33-7" name="__codelineno-33-7"></a>
+<a id="__codelineno-33-8" name="__codelineno-33-8"></a><span class="c1"># Base de datos (credenciales en /root/.my.cnf, con permisos 600)</span>
+<a id="__codelineno-33-9" name="__codelineno-33-9"></a>mysqldump<span class="w"> </span>--defaults-extra-file<span class="o">=</span>/root/.my.cnf<span class="w"> </span>--single-transaction<span class="w"> </span><span class="se">\</span>
+<a id="__codelineno-33-10" name="__codelineno-33-10"></a><span class="w">  </span>--routines<span class="w"> </span>--triggers<span class="w"> </span>wordpress<span class="w"> </span><span class="p">|</span><span class="w"> </span>gzip<span class="w"> </span>&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">/db-</span><span class="nv">$FECHA</span><span class="s2">.sql.gz"</span>
+<a id="__codelineno-33-11" name="__codelineno-33-11"></a>
+<a id="__codelineno-33-12" name="__codelineno-33-12"></a><span class="c1"># Archivos</span>
+<a id="__codelineno-33-13" name="__codelineno-33-13"></a>tar<span class="w"> </span>czf<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">/files-</span><span class="nv">$FECHA</span><span class="s2">.tar.gz"</span><span class="w"> </span>-C<span class="w"> </span>/var/www/html<span class="w"> </span>.
+<a id="__codelineno-33-14" name="__codelineno-33-14"></a>
+<a id="__codelineno-33-15" name="__codelineno-33-15"></a><span class="c1"># Conserva 14 días</span>
+<a id="__codelineno-33-16" name="__codelineno-33-16"></a>find<span class="w"> </span><span class="s2">"</span><span class="nv">$DESTINO</span><span class="s2">"</span><span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-mtime<span class="w"> </span>+14<span class="w"> </span>-delete
+</code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-34-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1"></a>sudo<span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>/usr/local/bin/backup-wordpress.sh
+</code></pre></div></td></tr></table></div>
+<p>Y prográmalo con <code>cron</code> (<code>sudo crontab -e</code>), por ejemplo a las 03:30:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-35-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1"></a>30 3 * * * /usr/local/bin/backup-wordpress.sh &gt;&gt; /var/log/backup-wordpress.log 2&gt;&amp;1
+</code></pre></div></td></tr></table></div>
+<blockquote>
+<p>Una copia de seguridad <strong>no está hecha hasta que la has restaurado</strong> en un entorno de pruebas. Hazlo al menos una vez.</p>
+</blockquote>
+<h3 id="44-mantenimiento-y-actualizaciones">4.4 Mantenimiento y actualizaciones</h3>
+<ul>
+<li><strong>Actualizar el núcleo por SSH</strong> (evita depender del FTP y del panel):</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-36-1">1</a></span>
+<span class="normal"><a href="#__codelineno-36-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1"></a>sudo<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>wp<span class="w"> </span>core<span class="w"> </span>update<span class="w"> </span>--path<span class="o">=</span>/var/www/html<span class="w">       </span><span class="c1"># si tienes WP-CLI</span>
+<a id="__codelineno-36-2" name="__codelineno-36-2"></a>sudo<span class="w"> </span>apt<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>apt<span class="w"> </span>upgrade<span class="w">                          </span><span class="c1"># sistema y PHP</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Instalar WP-CLI</strong> (opcional pero muy útil para tareas y scripts):</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-37-1">1</a></span>
+<span class="normal"><a href="#__codelineno-37-2">2</a></span>
+<span class="normal"><a href="#__codelineno-37-3">3</a></span>
+<span class="normal"><a href="#__codelineno-37-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1"></a>curl<span class="w"> </span>-L<span class="w"> </span>-o<span class="w"> </span>/tmp/wp-cli.phar<span class="w"> </span>https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
+<a id="__codelineno-37-2" name="__codelineno-37-2"></a>chmod<span class="w"> </span>+x<span class="w"> </span>/tmp/wp-cli.phar
+<a id="__codelineno-37-3" name="__codelineno-37-3"></a>sudo<span class="w"> </span>mv<span class="w"> </span>/tmp/wp-cli.phar<span class="w"> </span>/usr/local/bin/wp
+<a id="__codelineno-37-4" name="__codelineno-37-4"></a>sudo<span class="w"> </span>-u<span class="w"> </span>www-data<span class="w"> </span>wp<span class="w"> </span>--info<span class="w"> </span>--path<span class="o">=</span>/var/www/html
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Revisa los logs con cierta frecuencia:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-38-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/wordpress_error.log
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Antes de cada actualización mayor: copia de seguridad y prueba en un entorno de staging (puedes montarlo con Docker, apartado 8).</li>
+</ul>
+<hr />
+<h2 id="5-verificacion-final-checklist">5. Verificación final (checklist)</h2>
+<p>Recorre esta lista al terminar; detecta el 90 % de los fallos típicos:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Comprobación</th>
+<th>Comando / acción</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Apache sirve el sitio</td>
+<td><code>curl -I http://TU_DOMINIO</code></td>
+<td><code>HTTP/1.1 200</code> o <code>301</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>No se ve la página de Apache</td>
+<td>abrir en navegador</td>
+<td>asistente o portada de WordPress</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>wp-config.php</code> no accesible</td>
+<td><code>curl -sI http://TU_DOMINIO/wp-config.php \| head -1</code></td>
+<td><code>403 Forbidden</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Conexión a BD correcta</td>
+<td><code>mysql -u wordpressuser -p -e "USE wordpress;"</code></td>
+<td>sin errores</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Enlaces permanentes</td>
+<td>crear una entrada y abrirla</td>
+<td>carga sin 404</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Subidas funcionan</td>
+<td>subir una imagen</td>
+<td>se guarda en <code>wp-content/uploads</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Permisos correctos</td>
+<td><code>sudo find /var/www/html -user root</code></td>
+<td>no devuelve nada</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Sin errores de PHP</td>
+<td><code>sudo tail -50 /var/log/apache2/error.log</code></td>
+<td>sin <code>PHP Fatal error</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>HTTPS activo</td>
+<td><code>curl -I https://TU_DOMINIO</code></td>
+<td><code>200</code> y certificado válido</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-solucion-de-problemas">6. Solución de problemas</h2>
+<table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa habitual</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>«Error al establecer una conexión con la base de datos»</td>
+<td>Credenciales erróneas en <code>wp-config.php</code>, servicio parado o <code>DB_HOST</code> incorrecto</td>
+<td>Revisa <code>DB_NAME</code>/<code>DB_USER</code>/<code>DB_PASSWORD</code>; <code>sudo systemctl status mysql</code>; prueba <code>mysql -u wordpressuser -p</code></td>
+</tr>
+<tr>
+<td>Se ve la página por defecto de Apache</td>
+<td>Existe <code>/var/www/html/index.html</code></td>
+<td><code>sudo rm /var/www/html/index.html</code></td>
+</tr>
+<tr>
+<td>Error 404 en entradas y páginas</td>
+<td><code>mod_rewrite</code> desactivado, <code>.htaccess</code> ausente o <code>AllowOverride None</code></td>
+<td>Apartado 2.4 completo; comprueba que <code>.htaccess</code> existe y es legible por <code>www-data</code></td>
+</tr>
+<tr>
+<td>Error 500 (pantalla en blanco o error del servidor)</td>
+<td>Error de sintaxis PHP, permisos, extensión que falta o plugin incompatible</td>
+<td><code>sudo tail -f /var/log/apache2/error.log</code>; activa <code>WP_DEBUG</code>; renombra <code>wp-content/plugins</code> para descartar plugins</td>
+</tr>
+<tr>
+<td>Pantalla blanca sin mensaje</td>
+<td>Errores de PHP ocultos</td>
+<td><code>define('WP_DEBUG', true); define('WP_DEBUG_DISPLAY', false); define('WP_DEBUG_LOG', true);</code> y lee <code>wp-content/debug.log</code></td>
+</tr>
+<tr>
+<td>«No se pudo crear el directorio» al instalar un plugin/tema</td>
+<td>Permisos o propietario incorrectos, o <code>FS_METHOD</code> mal configurado</td>
+<td>Reaplica <code>chown -R www-data:www-data</code>; usa <code>define('FS_METHOD','direct')</code></td>
+</tr>
+<tr>
+<td>Tras subir archivos por SFTP no se puede actualizar</td>
+<td>Los archivos nuevos son de tu usuario, no de <code>www-data</code></td>
+<td><code>sudo chown -R www-data:www-data /var/www/html/</code></td>
+</tr>
+<tr>
+<td>«Demasiadas redirecciones»</td>
+<td><code>siteurl</code>/<code>home</code> con dominio o esquema incorrectos, HTTPS mal configurado</td>
+<td>Corrige la tabla <code>wp_options</code> (<code>siteurl</code>, <code>home</code>) o las constantes <code>WP_HOME</code>/<code>WP_SITEURL</code></td>
+</tr>
+<tr>
+<td>Fallan las subidas de archivos grandes</td>
+<td><code>upload_max_filesize</code> / <code>post_max_size</code> bajos</td>
+<td>Ajusta <code>/etc/php/*/apache2/php.ini</code> y reinicia Apache</td>
+</tr>
+<tr>
+<td>El panel va lentísimo</td>
+<td>Sin caché ni OPcache, hosting insuficiente</td>
+<td>Plugin de caché (W3TC, WP Super Cache), <code>php-opcache</code>, revisa el uso de CPU/RAM</td>
+</tr>
+<tr>
+<td>No llega el correo de recuperación de contraseña</td>
+<td>Servidor sin MTA o puerto 25 bloqueado</td>
+<td>Instala <code>msmtp</code>/<code>postfix</code> o usa un plugin SMTP (WP Mail SMTP)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="7-anexo-a-despliegue-en-xampp-entorno-local">7. Anexo A. Despliegue en XAMPP (entorno local)</h2>
+<p>XAMPP es la forma más rápida de tener un WordPress local para practicar. <strong>No está pensado para producción</strong>: no endurece permisos, no configura TLS y expone phpMyAdmin.</p>
+<h3 id="71-preparar-el-entorno">7.1 Preparar el entorno</h3>
+<ol>
+<li>Descarga e instala XAMPP desde <a href="https://www.apachefriends.org/">apachefriends.org</a>.</li>
+<li>Inicia <strong>Apache</strong> y <strong>MySQL</strong> desde el Panel de Control.</li>
+<li>Comprueba que ambos están en verde; si Apache no arranca, revisa el puerto 80 (lo ocupan IIS, Skype o un Apache del sistema).</li>
+</ol>
+<h3 id="72-crear-la-base-de-datos">7.2 Crear la base de datos</h3>
+<ol>
+<li>Entra en <code>http://localhost/phpmyadmin</code>.</li>
+<li>Crea la base de datos <code>wordpress</code> con cotejamiento <code>utf8mb4_unicode_ci</code>.</li>
+<li><strong>Crea un usuario dedicado</strong> (<code>wpuser</code> / contraseña propia) con todos los privilegios sobre <code>wordpress</code>. Aunque en local puedas usar <code>root</code> sin contraseña, crear el usuario te obliga a practicar el mismo flujo que en el servidor y te evita sorpresas al migrar.</li>
+</ol>
+<h3 id="73-instalar-wordpress">7.3 Instalar WordPress</h3>
+<ol>
+<li>Descarga <code>latest.zip</code> desde <a href="https://wordpress.org/download/">wordpress.org</a> y descomprímelo.</li>
+<li>Copia la carpeta a <code>htdocs</code>:
+   - Windows: <code>C:\xampp\htdocs\wordpress</code>
+   - Linux/macOS: <code>/opt/lampp/htdocs/wordpress</code></li>
+<li>Abre <code>http://localhost/wordpress</code>.</li>
+<li>Completa el asistente con:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nombre de la base de datos</td>
+<td><code>wordpress</code></td>
+</tr>
+<tr>
+<td>Usuario</td>
+<td><code>wpuser</code> (o <code>root</code> si optaste por la vía rápida)</td>
+</tr>
+<tr>
+<td>Contraseña</td>
+<td>la que hayas definido (en blanco si usas <code>root</code> por defecto)</td>
+</tr>
+<tr>
+<td>Servidor de la base de datos</td>
+<td><code>localhost</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="5">
+<li>Pulsa «Instalar WordPress».</li>
+</ol>
+<h3 id="74-ajustes-especificos-de-xampp-que-suelen-dar-problemas">7.4 Ajustes específicos de XAMPP que suelen dar problemas</h3>
+<ul>
+<li><strong><code>localhost</code> vs <code>127.0.0.1</code>.</strong> PHP en XAMPP usa el socket de MySQL; si obtienes un error de conexión con <code>localhost</code>, prueba con <code>127.0.0.1:3306</code>.</li>
+<li><strong>Enlaces permanentes.</strong> Si activas «Nombre de la entrada» y obtienes 404, comprueba que XAMPP carga <code>mod_rewrite</code> (lo hace por defecto) y que tu <code>httpd.conf</code> tiene <code>AllowOverride All</code> sobre <code>htdocs</code>.</li>
+<li><strong>Límites de subida.</strong> Edita <code>C:\xampp\php\php.ini</code>:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-39-1">1</a></span>
+<span class="normal"><a href="#__codelineno-39-2">2</a></span>
+<span class="normal"><a href="#__codelineno-39-3">3</a></span>
+<span class="normal"><a href="#__codelineno-39-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="na">upload_max_filesize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">64M</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2"></a><span class="na">post_max_size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">64M</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3"></a><span class="na">max_execution_time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">120</span>
+<a id="__codelineno-39-4" name="__codelineno-39-4"></a><span class="na">memory_limit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">256M</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Migrar de XAMPP a producción.</strong> El punto delicado es que la base de datos contiene rutas absolutas (<code>http://localhost/wordpress</code>). Antes de subirla, haz un <em>search-replace</em> de la URL:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-40-1">1</a></span>
+<span class="normal"><a href="#__codelineno-40-2">2</a></span>
+<span class="normal"><a href="#__codelineno-40-3">3</a></span>
+<span class="normal"><a href="#__codelineno-40-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="c1"># Opción 1: WP-CLI sobre el dump importado</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2"></a>wp<span class="w"> </span>search-replace<span class="w"> </span><span class="s1">'http://localhost/wordpress'</span><span class="w"> </span><span class="s1">'https://TU_DOMINIO'</span><span class="w"> </span>--all-tables
+<a id="__codelineno-40-3" name="__codelineno-40-3"></a>
+<a id="__codelineno-40-4" name="__codelineno-40-4"></a><span class="c1"># Opción 2: plugin Duplicator / All-in-One WP Migration (exporta un único archivo)</span>
+</code></pre></div></td></tr></table></div>
+<ul>
+<li><strong>Exportar/importar.</strong> En phpMyAdmin, <em>Exportar</em> elige SQL; con bases grandes aumenta antes <code>max_execution_time</code> y usa el formato <code>gzip</code>.</li>
+<li><strong>Usuarios y contraseñas.</strong> Para asignar contraseña a <code>root</code> en MySQL local: <code>mysqladmin -u root -p password</code> (con contraseña actual en blanco). Hazlo si tu equipo no es de uso exclusivo.</li>
+</ul>
+<hr />
+<h2 id="8-anexo-b-despliegue-con-docker-compose">8. Anexo B. Despliegue con Docker Compose</h2>
+<p>Docker Compose permite levantar WordPress + base de datos en un solo comando, de forma reproducible y desechable: ideal para pruebas, staging y formación.</p>
+<blockquote>
+<p><strong>Nota:</strong> hoy se usa <code>docker compose</code> (v2, con espacio). El antiguo <code>docker-compose</code> está en desuso.</p>
+</blockquote>
+<h3 id="81-crear-el-archivo-env">8.1 Crear el archivo <code>.env</code></h3>
+<p>Las contraseñas se definen <strong>una sola vez</strong> y las leen tanto WordPress como MySQL, de modo que no puedan desincronizarse:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-41-1">1</a></span>
+<span class="normal"><a href="#__codelineno-41-2">2</a></span>
+<span class="normal"><a href="#__codelineno-41-3">3</a></span>
+<span class="normal"><a href="#__codelineno-41-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1"></a>DB_NAME=wordpress
+<a id="__codelineno-41-2" name="__codelineno-41-2"></a>DB_USER=wordpress
+<a id="__codelineno-41-3" name="__codelineno-41-3"></a>DB_PASSWORD=CAMBIA_ESTA_CLAVE
+<a id="__codelineno-41-4" name="__codelineno-41-4"></a>DB_ROOT_PASSWORD=CAMBIA_ESTA_OTRA_CLAVE
+</code></pre></div></td></tr></table></div>
+<p>Si usas Git, añade <code>.env</code> al <code>.gitignore</code> (y no lo subas nunca al repositorio):</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-42-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">".env"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>.gitignore
+</code></pre></div></td></tr></table></div>
+<h3 id="82-crear-docker-composeyml">8.2 Crear <code>docker-compose.yml</code></h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-43-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-43-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-43-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-43-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-43-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-43-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-43-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-43-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-43-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-43-10">10</a></span>
+<span class="normal"><a href="#__codelineno-43-11">11</a></span>
+<span class="normal"><a href="#__codelineno-43-12">12</a></span>
+<span class="normal"><a href="#__codelineno-43-13">13</a></span>
+<span class="normal"><a href="#__codelineno-43-14">14</a></span>
+<span class="normal"><a href="#__codelineno-43-15">15</a></span>
+<span class="normal"><a href="#__codelineno-43-16">16</a></span>
+<span class="normal"><a href="#__codelineno-43-17">17</a></span>
+<span class="normal"><a href="#__codelineno-43-18">18</a></span>
+<span class="normal"><a href="#__codelineno-43-19">19</a></span>
+<span class="normal"><a href="#__codelineno-43-20">20</a></span>
+<span class="normal"><a href="#__codelineno-43-21">21</a></span>
+<span class="normal"><a href="#__codelineno-43-22">22</a></span>
+<span class="normal"><a href="#__codelineno-43-23">23</a></span>
+<span class="normal"><a href="#__codelineno-43-24">24</a></span>
+<span class="normal"><a href="#__codelineno-43-25">25</a></span>
+<span class="normal"><a href="#__codelineno-43-26">26</a></span>
+<span class="normal"><a href="#__codelineno-43-27">27</a></span>
+<span class="normal"><a href="#__codelineno-43-28">28</a></span>
+<span class="normal"><a href="#__codelineno-43-29">29</a></span>
+<span class="normal"><a href="#__codelineno-43-30">30</a></span>
+<span class="normal"><a href="#__codelineno-43-31">31</a></span>
+<span class="normal"><a href="#__codelineno-43-32">32</a></span>
+<span class="normal"><a href="#__codelineno-43-33">33</a></span>
+<span class="normal"><a href="#__codelineno-43-34">34</a></span>
+<span class="normal"><a href="#__codelineno-43-35">35</a></span>
+<span class="normal"><a href="#__codelineno-43-36">36</a></span>
+<span class="normal"><a href="#__codelineno-43-37">37</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1"></a><span class="nt">services</span><span class="p">:</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2"></a><span class="w">  </span><span class="nt">db</span><span class="p">:</span>
+<a id="__codelineno-43-3" name="__codelineno-43-3"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mysql:8.0</span>
+<a id="__codelineno-43-4" name="__codelineno-43-4"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<a id="__codelineno-43-5" name="__codelineno-43-5"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<a id="__codelineno-43-6" name="__codelineno-43-6"></a><span class="w">      </span><span class="nt">MYSQL_DATABASE</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_NAME}</span>
+<a id="__codelineno-43-7" name="__codelineno-43-7"></a><span class="w">      </span><span class="nt">MYSQL_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_USER}</span>
+<a id="__codelineno-43-8" name="__codelineno-43-8"></a><span class="w">      </span><span class="nt">MYSQL_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+<a id="__codelineno-43-9" name="__codelineno-43-9"></a><span class="w">      </span><span class="nt">MYSQL_ROOT_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_ROOT_PASSWORD}</span>
+<a id="__codelineno-43-10" name="__codelineno-43-10"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-43-11" name="__codelineno-43-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db_data:/var/lib/mysql</span>
+<a id="__codelineno-43-12" name="__codelineno-43-12"></a><span class="w">    </span><span class="nt">healthcheck</span><span class="p">:</span>
+<a id="__codelineno-43-13" name="__codelineno-43-13"></a><span class="w">      </span><span class="c1"># "$$" escapa el $ para que lo interprete el contenedor, no Compose</span>
+<a id="__codelineno-43-14" name="__codelineno-43-14"></a><span class="w">      </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"mysqladmin"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"ping"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-h"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"127.0.0.1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-u"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"root"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-p$$MYSQL_ROOT_PASSWORD"</span><span class="p p-Indicator">]</span>
+<a id="__codelineno-43-15" name="__codelineno-43-15"></a><span class="w">      </span><span class="nt">interval</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10s</span>
+<a id="__codelineno-43-16" name="__codelineno-43-16"></a><span class="w">      </span><span class="nt">timeout</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5s</span>
+<a id="__codelineno-43-17" name="__codelineno-43-17"></a><span class="w">      </span><span class="nt">retries</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10</span>
+<a id="__codelineno-43-18" name="__codelineno-43-18"></a>
+<a id="__codelineno-43-19" name="__codelineno-43-19"></a><span class="w">  </span><span class="nt">wordpress</span><span class="p">:</span>
+<a id="__codelineno-43-20" name="__codelineno-43-20"></a><span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wordpress:6.7-php8.2-apache</span><span class="w">     </span><span class="c1"># fija la versión, no uses "latest" en serio</span>
+<a id="__codelineno-43-21" name="__codelineno-43-21"></a><span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+<a id="__codelineno-43-22" name="__codelineno-43-22"></a><span class="w">    </span><span class="nt">depends_on</span><span class="p">:</span>
+<a id="__codelineno-43-23" name="__codelineno-43-23"></a><span class="w">      </span><span class="nt">db</span><span class="p">:</span>
+<a id="__codelineno-43-24" name="__codelineno-43-24"></a><span class="w">        </span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">service_healthy</span><span class="w">        </span><span class="c1"># espera a que MySQL responda</span>
+<a id="__codelineno-43-25" name="__codelineno-43-25"></a><span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<a id="__codelineno-43-26" name="__codelineno-43-26"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"8088:80"</span>
+<a id="__codelineno-43-27" name="__codelineno-43-27"></a><span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<a id="__codelineno-43-28" name="__codelineno-43-28"></a><span class="w">      </span><span class="nt">WORDPRESS_DB_HOST</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">db:3306</span>
+<a id="__codelineno-43-29" name="__codelineno-43-29"></a><span class="w">      </span><span class="nt">WORDPRESS_DB_USER</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_USER}</span>
+<a id="__codelineno-43-30" name="__codelineno-43-30"></a><span class="w">      </span><span class="nt">WORDPRESS_DB_PASSWORD</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_PASSWORD}</span>
+<a id="__codelineno-43-31" name="__codelineno-43-31"></a><span class="w">      </span><span class="nt">WORDPRESS_DB_NAME</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${DB_NAME}</span>
+<a id="__codelineno-43-32" name="__codelineno-43-32"></a><span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-43-33" name="__codelineno-43-33"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">wordpress_data:/var/www/html</span>
+<a id="__codelineno-43-34" name="__codelineno-43-34"></a>
+<a id="__codelineno-43-35" name="__codelineno-43-35"></a><span class="nt">volumes</span><span class="p">:</span>
+<a id="__codelineno-43-36" name="__codelineno-43-36"></a><span class="w">  </span><span class="nt">db_data</span><span class="p">:</span>
+<a id="__codelineno-43-37" name="__codelineno-43-37"></a><span class="w">  </span><span class="nt">wordpress_data</span><span class="p">:</span>
+</code></pre></div></td></tr></table></div>
+<p><strong>Por qué cada pieza:</strong></p>
+<ul>
+<li><strong><code>healthcheck</code> + <code>condition: service_healthy</code>.</strong> <code>depends_on</code> a secas solo espera a que el contenedor <em>arranque</em>, no a que MySQL esté listo para aceptar conexiones. Sin el healthcheck, la primera instalación puede fallar con «Error establishing a database connection».</li>
+<li><strong><code>6.7-php8.2-apache</code>.</strong> Fijar etiqueta evita que un <code>docker compose pull</code> cambie la versión de PHP/WordPress de tu entorno sin avisar.</li>
+<li><strong>Volúmenes.</strong> <code>db_data</code> guarda la base de datos y <code>wordpress_data</code> todo <code>/var/www/html</code> (núcleo, temas, plugins y subidas). Si no montas el volumen de WordPress, cada vez que se recree el contenedor pierdes el sitio.</li>
+<li><strong>Puerto <code>8088</code>.</strong> Se publica en el host para no chocar con un Apache local en el 80.</li>
+</ul>
+<h3 id="83-arrancar">8.3 Arrancar</h3>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span>
+<span class="normal"><a href="#__codelineno-44-2">2</a></span>
+<span class="normal"><a href="#__codelineno-44-3">3</a></span>
+<span class="normal"><a href="#__codelineno-44-4">4</a></span>
+<span class="normal"><a href="#__codelineno-44-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>~/wordpress-docker<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/wordpress-docker
+<a id="__codelineno-44-2" name="__codelineno-44-2"></a><span class="c1"># coloca aquí .env y docker-compose.yml</span>
+<a id="__codelineno-44-3" name="__codelineno-44-3"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<a id="__codelineno-44-4" name="__codelineno-44-4"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps<span class="w">          </span><span class="c1"># ambos servicios deben estar "running"/"healthy"</span>
+<a id="__codelineno-44-5" name="__codelineno-44-5"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f<span class="w"> </span>wordpress
+</code></pre></div></td></tr></table></div>
+<h3 id="84-acceder-y-terminar-la-instalacion">8.4 Acceder y terminar la instalación</h3>
+<ol>
+<li>Abre <code>http://localhost:8088</code>.</li>
+<li>Completa el asistente (la base de datos ya existe y ya tiene su usuario: <strong>no</strong> hay que crearlos a mano).</li>
+</ol>
+<h3 id="85-detener-reiniciar-y-destruir">8.5 Detener, reiniciar y destruir</h3>
+<ul>
+<li>Detener y eliminar los contenedores, <strong>conservando los datos</strong> en los volúmenes:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>down
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Volver a arrancar:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Eliminar también los datos (base de datos y archivos). <strong>Acción irreversible</strong>:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v
+</code></pre></div></td></tr></table></div>
+<ul>
+<li>Copia de seguridad rápida desde el contenedor:</li>
+</ul>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1"></a>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>db<span class="w"> </span>sh<span class="w"> </span>-c<span class="w"> </span><span class="s1">'exec mysqldump -u root -p"$MYSQL_ROOT_PASSWORD" "$MYSQL_DATABASE"'</span><span class="w"> </span>&gt;<span class="w"> </span>backup.sql
+</code></pre></div></td></tr></table></div>
+<blockquote>
+<p><strong>Aviso importante:</strong> si cambias las contraseñas del <code>.env</code> <strong>después</strong> del primer arranque, la base de datos ya creada conservará las antiguas (las variables <code>MYSQL_*</code> solo se aplican al inicializar el volumen vacío). Para empezar de cero, <code>docker compose down -v</code> y vuelve a levantarlo.</p>
+</blockquote>
+<h3 id="86-notas-para-un-despliegue-real-con-docker">8.6 Notas para un despliegue real con Docker</h3>
+<ul>
+<li>Añade un <em>reverse proxy</em> (Traefik, Caddy o Nginx) delante para gestionar TLS; entonces necesitarás <code>WORDPRESS_CONFIG_EXTRA</code> para indicar <code>WP_HOME</code>/<code>WP_SITEURL</code> y, si hay proxy, <code>X-Forwarded-Proto</code>.</li>
+<li>Limita los recursos (<code>deploy.resources.limits</code>) y ajusta los límites de PHP con un <code>php.ini</code> propio montado en el contenedor.</li>
+<li>En producción, guarda <code>.env</code> en un gestor de secretos, no en un archivo plano del repositorio.</li>
+</ul>
+<hr />
+<h2 id="9-chuleta-de-comandos">9. Chuleta de comandos</h2>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-49-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-49-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-49-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-49-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-49-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-49-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-49-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-49-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-49-10">10</a></span>
+<span class="normal"><a href="#__codelineno-49-11">11</a></span>
+<span class="normal"><a href="#__codelineno-49-12">12</a></span>
+<span class="normal"><a href="#__codelineno-49-13">13</a></span>
+<span class="normal"><a href="#__codelineno-49-14">14</a></span>
+<span class="normal"><a href="#__codelineno-49-15">15</a></span>
+<span class="normal"><a href="#__codelineno-49-16">16</a></span>
+<span class="normal"><a href="#__codelineno-49-17">17</a></span>
+<span class="normal"><a href="#__codelineno-49-18">18</a></span>
+<span class="normal"><a href="#__codelineno-49-19">19</a></span>
+<span class="normal"><a href="#__codelineno-49-20">20</a></span>
+<span class="normal"><a href="#__codelineno-49-21">21</a></span>
+<span class="normal"><a href="#__codelineno-49-22">22</a></span>
+<span class="normal"><a href="#__codelineno-49-23">23</a></span>
+<span class="normal"><a href="#__codelineno-49-24">24</a></span>
+<span class="normal"><a href="#__codelineno-49-25">25</a></span>
+<span class="normal"><a href="#__codelineno-49-26">26</a></span>
+<span class="normal"><a href="#__codelineno-49-27">27</a></span>
+<span class="normal"><a href="#__codelineno-49-28">28</a></span>
+<span class="normal"><a href="#__codelineno-49-29">29</a></span>
+<span class="normal"><a href="#__codelineno-49-30">30</a></span>
+<span class="normal"><a href="#__codelineno-49-31">31</a></span>
+<span class="normal"><a href="#__codelineno-49-32">32</a></span>
+<span class="normal"><a href="#__codelineno-49-33">33</a></span>
+<span class="normal"><a href="#__codelineno-49-34">34</a></span>
+<span class="normal"><a href="#__codelineno-49-35">35</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="c1"># Servicios</span>
+<a id="__codelineno-49-2" name="__codelineno-49-2"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>status<span class="w"> </span>apache2<span class="w"> </span>mysql
+<a id="__codelineno-49-3" name="__codelineno-49-3"></a>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>apache2
+<a id="__codelineno-49-4" name="__codelineno-49-4"></a>sudo<span class="w"> </span>apache2ctl<span class="w"> </span>configtest
+<a id="__codelineno-49-5" name="__codelineno-49-5"></a>
+<a id="__codelineno-49-6" name="__codelineno-49-6"></a><span class="c1"># Base de datos</span>
+<a id="__codelineno-49-7" name="__codelineno-49-7"></a>sudo<span class="w"> </span>mysql
+<a id="__codelineno-49-8" name="__codelineno-49-8"></a>mysql<span class="w"> </span>-u<span class="w"> </span>wordpressuser<span class="w"> </span>-p<span class="w"> </span>-e<span class="w"> </span><span class="s2">"SHOW DATABASES;"</span>
+<a id="__codelineno-49-9" name="__codelineno-49-9"></a>
+<a id="__codelineno-49-10" name="__codelineno-49-10"></a><span class="c1"># Archivos y permisos</span>
+<a id="__codelineno-49-11" name="__codelineno-49-11"></a>sudo<span class="w"> </span>cp<span class="w"> </span>-a<span class="w"> </span>/tmp/wordpress/.<span class="w"> </span>/var/www/html/
+<a id="__codelineno-49-12" name="__codelineno-49-12"></a>sudo<span class="w"> </span>chown<span class="w"> </span>-R<span class="w"> </span>www-data:www-data<span class="w"> </span>/var/www/html/
+<a id="__codelineno-49-13" name="__codelineno-49-13"></a>sudo<span class="w"> </span>find<span class="w"> </span>/var/www/html<span class="w"> </span>-type<span class="w"> </span>d<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">755</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+<a id="__codelineno-49-14" name="__codelineno-49-14"></a>sudo<span class="w"> </span>find<span class="w"> </span>/var/www/html<span class="w"> </span>-type<span class="w"> </span>f<span class="w"> </span>-exec<span class="w"> </span>chmod<span class="w"> </span><span class="m">644</span><span class="w"> </span><span class="o">{}</span><span class="w"> </span><span class="se">\;</span>
+<a id="__codelineno-49-15" name="__codelineno-49-15"></a>sudo<span class="w"> </span>chmod<span class="w"> </span><span class="m">640</span><span class="w"> </span>/var/www/html/wp-config.php
+<a id="__codelineno-49-16" name="__codelineno-49-16"></a>
+<a id="__codelineno-49-17" name="__codelineno-49-17"></a><span class="c1"># Apache: módulos y configuración</span>
+<a id="__codelineno-49-18" name="__codelineno-49-18"></a>sudo<span class="w"> </span>a2enmod<span class="w"> </span>rewrite
+<a id="__codelineno-49-19" name="__codelineno-49-19"></a>sudo<span class="w"> </span>a2enconf<span class="w"> </span>wordpress
+<a id="__codelineno-49-20" name="__codelineno-49-20"></a>sudo<span class="w"> </span>a2ensite<span class="w"> </span>wordpress
+<a id="__codelineno-49-21" name="__codelineno-49-21"></a>apache2ctl<span class="w"> </span>-S
+<a id="__codelineno-49-22" name="__codelineno-49-22"></a>
+<a id="__codelineno-49-23" name="__codelineno-49-23"></a><span class="c1"># Logs</span>
+<a id="__codelineno-49-24" name="__codelineno-49-24"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/error.log
+<a id="__codelineno-49-25" name="__codelineno-49-25"></a>sudo<span class="w"> </span>tail<span class="w"> </span>-f<span class="w"> </span>/var/log/apache2/wordpress_error.log
+<a id="__codelineno-49-26" name="__codelineno-49-26"></a>
+<a id="__codelineno-49-27" name="__codelineno-49-27"></a><span class="c1"># HTTPS</span>
+<a id="__codelineno-49-28" name="__codelineno-49-28"></a>sudo<span class="w"> </span>certbot<span class="w"> </span>--apache
+<a id="__codelineno-49-29" name="__codelineno-49-29"></a>
+<a id="__codelineno-49-30" name="__codelineno-49-30"></a><span class="c1"># Docker</span>
+<a id="__codelineno-49-31" name="__codelineno-49-31"></a>docker<span class="w"> </span>compose<span class="w"> </span>up<span class="w"> </span>-d
+<a id="__codelineno-49-32" name="__codelineno-49-32"></a>docker<span class="w"> </span>compose<span class="w"> </span>ps
+<a id="__codelineno-49-33" name="__codelineno-49-33"></a>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>-f
+<a id="__codelineno-49-34" name="__codelineno-49-34"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w">        </span><span class="c1"># conserva datos</span>
+<a id="__codelineno-49-35" name="__codelineno-49-35"></a>docker<span class="w"> </span>compose<span class="w"> </span>down<span class="w"> </span>-v<span class="w">     </span><span class="c1"># destruye datos</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="10-ejercicios-propuestos">10. Ejercicios propuestos</h2>
+<ol>
+<li>Instala WordPress en Debian 12 usando <code>utf8mb4_unicode_ci</code> y un usuario de base de datos sin privilegios fuera de <code>wordpress.*</code>. Documenta con <code>\s</code> o <code>SHOW GRANTS</code> los privilegios efectivos.</li>
+<li>Rompe a propósito algo (<code>AllowOverride None</code>, contraseña incorrecta en <code>wp-config.php</code>, borrado de <code>.htaccess</code>) y diagnostícalo a partir del <code>error.log</code>. Anota el síntoma, la causa y la solución.</li>
+<li>Configura un VirtualHost con dominio local (<code>/etc/hosts</code> + <code>ServerName</code>) y activa HTTPS con un certificado autofirmado primero y con Let's Encrypt después.</li>
+<li>Programa el script del apartado 4.3 con <code>cron</code> y <strong>restaura</strong> la copia en un contenedor Docker limpio para comprobar que funciona.</li>
+<li>Levanta el mismo sitio con Docker Compose en el puerto 8088 y compáralo con la instalación nativa: tamaño en disco, tiempo de puesta en marcha, facilidad de destruir y recrear.</li>
+</ol>
+<hr />
+<p><strong>Cambios principales respecto a la versión anterior:</strong> <code>mv wordpress/*</code> sustituido por <code>cp -a</code> (archivos ocultos), <code>curl -L</code> y trabajo en <code>/tmp</code>, <code>Require all granted</code> y <code>Options -Indexes</code> en el conf de Apache, contraseñas de ejemplo sin <code>ñ</code>, aclaración de que <code>FLUSH PRIVILEGES</code> no es necesario tras un <code>GRANT</code>, <code>chmod 640</code> justificado, nuevo apartado de VirtualHost, checklist de verificación, tabla de troubleshooting, sección de mantenimiento con WP-CLI, XAMPP ampliado (usuario dedicado, límites de PHP, migración con search-replace) y Docker corregido con healthcheck y versión fijada.</p>
+<p>¿Quieres que lo guarde como nota en la app para poder seguir editándolo, o prefieres que prepare ya el tema 2 con el mismo formato y estilo?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+      
+      
+    
+    <a href="https://github.com/Fahueso/implantacionWebASIR" target="_blank" rel="noopener" title="github.com" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["optimize", "content.code.copy", "search.suggest", "search.highlight", "navigation.top", "navigation.footer", "navigation.tabs", "navigation.tabs.sticky"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
