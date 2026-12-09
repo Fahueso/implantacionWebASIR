@@ -27,9 +27,8 @@ WordPress necesita varias extensiones de PHP (acceso a MySQL, manipulación de i
 
 ```bash
 sudo apt update
-sudo apt install -y \
-  libapache2-mod-php php-mysql php-curl php-gd php-xml php-mbstring \
-  php-zip php-intl php-imagick unzip curl
+sudo apt install -y apache2 php mysql-server php-mysql php-curl php-gd php-mbstring php-xml php-zip
+sudo systemctl enable --now apache2 mysql
 ```
 
 - `libapache2-mod-php` instala la versión de PHP por defecto del repositorio (8.2 en Debian 12). Si prefieres fijarla: `sudo apt install libapache2-mod-php8.2`.
@@ -66,33 +65,6 @@ GRANT ALL PRIVILEGES ON wordpress.* TO 'wordpressuser'@'localhost';
 
 EXIT;
 ```
-
-Comprobaciones útiles:
-
-```bash
-# ¿Puede el usuario conectarse con su contraseña?
-mysql -u wordpressuser -p -e "SHOW DATABASES;"
-
-# Cotejamiento real de la base de datos
-mysql -u wordpressuser -p -e "SELECT @@character_set_database, @@collation_database;" wordpress
-```
-
-> **Detalles que suelen preguntarse en el examen**
-> - `utf8mb4` es el juego de caracteres completo (4 bytes); el antiguo `utf8` de MySQL era en realidad `utf8mb3` y no admite emojis.
-> - `FLUSH PRIVILEGES` **no es necesario** después de un `GRANT`: se aplica de inmediato. Solo hace falta si modificas las tablas de permisos con `INSERT`/`UPDATE` directos. Se mantiene en muchos apuntes por tradición.
-> - En MySQL 8 puede aparecer el error `Plugin 'caching_sha2_password' cannot be loaded` si el cliente es antiguo; se resuelve con `ALTER USER 'wordpressuser'@'localhost' IDENTIFIED WITH mysql_native_password BY 'TU_CLAVE_SEGURA';`.
-
-### 1.4 ¿Por qué no usar el usuario `root` de MySQL?
-
-Usar `root` para una aplicación como WordPress es un riesgo de seguridad importante:
-
-- **Exposición de privilegios.** Si un atacante consigue ejecutar SQL a través de una vulnerabilidad de WordPress o de un plugin, con `root` obtendría control sobre **todas** las bases de datos del servidor, incluida la posibilidad de leer o escribir archivos en disco.
-- **Buenas prácticas de seguridad.** Un usuario con permisos limitados a su propia base de datos reduce drásticamente el impacto de una intrusión: el daño queda acotado y es reversible con una copia de seguridad.
-- **Separación de responsabilidades.** Un usuario por aplicación facilita la gestión de permisos, la rotación de contraseñas y la auditoría de accesos.
-- **Trazabilidad.** Los registros de conexiones y consultas identifican qué aplicación hizo qué.
-
-En resumen: usuario dedicado, contraseña propia y permisos mínimos (`GRANT ALL` **solo** sobre `wordpress.*`, nunca `ON *.*`).
-
 ---
 
 ## 2. Descarga e instalación de WordPress
@@ -106,7 +78,7 @@ Trabaja en un directorio temporal y mueve el contenido después, para no dejar e
 cd /tmp
 curl -L -o latest.zip https://wordpress.org/latest.zip
 
-# 2) Descomprime: crea la carpeta /tmp/wordpress
+# 2) Descomprime: crea la carpeta /tmp/wordpress. Revisar si hay que instalar unzip
 rm -rf /tmp/wordpress
 unzip latest.zip
 
