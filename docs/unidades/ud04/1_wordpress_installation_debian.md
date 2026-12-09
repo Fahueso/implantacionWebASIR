@@ -533,6 +533,38 @@ wp search-replace 'http://localhost/wordpress' 'https://TU_DOMINIO' --all-tables
 
 ## 8. Anexo B. Despliegue con Docker Compose
 
+Instalar docker en AWS:
+
+```bash
+# 1. Quitar paquetes en conflicto (si no hay ninguno, no pasa nada)
+sudo apt remove -y $(dpkg --get-selections docker.io docker-compose docker-compose-v2 docker-doc docker-buildx podman-docker containerd runc | cut -f1)
+
+# 2. Repositorio oficial de Docker
+sudo apt update
+sudo apt install -y ca-certificates curl
+sudo install -m 0755 -d /etc/apt/keyrings
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+sudo tee /etc/apt/sources.list.d/docker.sources <<EOF
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: $(. /etc/os-release && echo "${UBUNTU_CODENAME:-$VERSION_CODENAME}")
+Components: stable
+Architectures: $(dpkg --print-architecture)
+Signed-By: /etc/apt/keyrings/docker.asc
+EOF
+
+sudo apt update
+
+# 3. Instalar
+sudo apt install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+
+# 4. Arranque automático y usar docker sin sudo
+sudo systemctl enable --now docker containerd
+sudo usermod -aG docker $USER
+```
+
 Docker Compose permite levantar WordPress + base de datos en un solo comando, de forma reproducible y desechable: ideal para pruebas, staging y formación.
 
 > **Nota:** hoy se usa `docker compose` (v2, con espacio). El antiguo `docker-compose` está en desuso.
@@ -548,11 +580,6 @@ DB_PASSWORD=CAMBIA_ESTA_CLAVE
 DB_ROOT_PASSWORD=CAMBIA_ESTA_OTRA_CLAVE
 ```
 
-Si usas Git, añade `.env` al `.gitignore` (y no lo subas nunca al repositorio):
-
-```bash
-echo ".env" >> .gitignore
-```
 
 ### 8.2 Crear `docker-compose.yml`
 
