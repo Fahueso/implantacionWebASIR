@@ -19,7 +19,8 @@ nav:
     - UD3 - Gestión de Credenciales y Configuración: unidades/ud03h.md
     - UD3 - Anexo A: unidades/anexo_a_empresa.sql.md
     - UD3 - Anexo B: unidades/anexo_a_errores_frecuentes.md
-
+    - UD4 - Instalación de WordPress en Debian: unidades/ud04/1_wordpress_installation_debian.md
+    - UD4 - Sistema de Archivos de WordPress: unidades/ud04/2_wordpress_file_system.md
 
 
   - Ejercicios:

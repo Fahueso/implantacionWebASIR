@@ -181,6 +181,10 @@ sudo a2enmod rewrite
 ```bash
 sudo nano /etc/apache2/conf-available/wordpress.conf
 ```
+o bien directamente en:
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+```
 
 ```apache
 <Directory /var/www/html/>
@@ -195,7 +199,8 @@ sudo nano /etc/apache2/conf-available/wordpress.conf
 **3. Actívalo, comprueba la sintaxis y reinicia:**
 
 ```bash
-sudo a2enconf wordpress
+sudo a2enconf wordpress #si se hizo en 000-default ya estará enabled
+sudo a2dissite 000-default      # opcional: desactiva el sitio por defecto
 sudo apache2ctl configtest     # debe responder: Syntax OK
 sudo systemctl restart apache2
 ```
@@ -208,6 +213,10 @@ Servir el sitio con un dominio propio en lugar de con la IP evita problemas de r
 
 ```bash
 sudo nano /etc/apache2/sites-available/wordpress.conf
+```
+o bien directamente en:
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
 ```
 
 ```apache
