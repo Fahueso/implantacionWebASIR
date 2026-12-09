@@ -693,17 +693,3 @@ docker compose logs -f
 docker compose down        # conserva datos
 docker compose down -v     # destruye datos
 ```
-
-## 10. Ejercicios propuestos
-
-1. Instala WordPress en Debian 12 usando `utf8mb4_unicode_ci` y un usuario de base de datos sin privilegios fuera de `wordpress.*`. Documenta con `\s` o `SHOW GRANTS` los privilegios efectivos.
-2. Rompe a propósito algo (`AllowOverride None`, contraseña incorrecta en `wp-config.php`, borrado de `.htaccess`) y diagnostícalo a partir del `error.log`. Anota el síntoma, la causa y la solución.
-3. Configura un VirtualHost con dominio local (`/etc/hosts` + `ServerName`) y activa HTTPS con un certificado autofirmado primero y con Let's Encrypt después.
-4. Programa el script del apartado 4.3 con `cron` y **restaura** la copia en un contenedor Docker limpio para comprobar que funciona.
-5. Levanta el mismo sitio con Docker Compose en el puerto 8088 y compáralo con la instalación nativa: tamaño en disco, tiempo de puesta en marcha, facilidad de destruir y recrear.
-
----
-
-**Cambios principales respecto a la versión anterior:** `mv wordpress/*` sustituido por `cp -a` (archivos ocultos), `curl -L` y trabajo en `/tmp`, `Require all granted` y `Options -Indexes` en el conf de Apache, contraseñas de ejemplo sin `ñ`, aclaración de que `FLUSH PRIVILEGES` no es necesario tras un `GRANT`, `chmod 640` justificado, nuevo apartado de VirtualHost, checklist de verificación, tabla de troubleshooting, sección de mantenimiento con WP-CLI, XAMPP ampliado (usuario dedicado, límites de PHP, migración con search-replace) y Docker corregido con healthcheck y versión fijada.
-
-¿Quieres que lo guarde como nota en la app para poder seguir editándolo, o prefieres que prepare ya el tema 2 con el mismo formato y estilo?
