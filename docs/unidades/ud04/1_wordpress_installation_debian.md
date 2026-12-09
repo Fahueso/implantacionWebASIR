@@ -1,6 +1,7 @@
 # Tema 1. Instalación de WordPress en un servidor Debian
 
 Instalación de WordPress sobre un servidor Debian con la pila **Apache + PHP + MySQL/MariaDB** ya instalada. Se incluyen además dos anexos con las alternativas habituales de desarrollo: **XAMPP** (local en Windows/Linux) y **Docker Compose** (entorno reproducible).
+**Si usas AWS ponlo en una t3.medium.**
 
 ## 1. Preparativos iniciales
 
@@ -159,7 +160,7 @@ sudo chmod 640 /var/www/html/wp-config.php
 Con propietario `www-data:www-data` y modo `640`, Apache puede leerlo y «otros» no. Opción más estricta (WordPress no podrá modificar su propia configuración):
 
 ```bash
-sudo chown root:www-data /var/www/html/wp-config.php
+sudo chown www-data:www-data /var/www/html/wp-config.php
 sudo chmod 640 /var/www/html/wp-config.php
 ```
 
@@ -387,7 +388,7 @@ sudo -u www-data wp core update --path=/var/www/html       # si tienes WP-CLI
 sudo apt update && sudo apt upgrade                          # sistema y PHP
 ```
 
-- **Instalar WP-CLI** (opcional pero muy útil para tareas y scripts):
+- **Instalar WP-CLI**:
 
 ```bash
 curl -L -o /tmp/wp-cli.phar https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar
