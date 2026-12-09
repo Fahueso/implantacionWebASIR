@@ -164,20 +164,7 @@ sudo chown www-data:www-data /var/www/html/wp-config.php
 sudo chmod 640 /var/www/html/wp-config.php
 ```
 
-**5. (Opcional) Ajustes recomendados en producción.** Añade al final del archivo, antes de `/* That's all, stop editing! */`:
 
-```php
-// Desactiva el editor de archivos del panel (evita RCE vía admin comprometido)
-define( 'DISALLOW_FILE_EDIT', true );
-// Evita que se instalen temas/plugins desde el panel sin revisión
-// define( 'DISALLOW_FILE_MODS', true );
-// Fuerza conexiones directas al sistema de archivos (sin pedir FTP)
-define( 'FS_METHOD', 'direct' );
-// Depuración SOLO en desarrollo, nunca en producción
-// define( 'WP_DEBUG', true );
-// define( 'WP_DEBUG_LOG', true );
-// define( 'WP_DEBUG_DISPLAY', false );
-```
 
 ### 2.4 Habilitar `mod_rewrite` (enlaces permanentes)
 
@@ -213,11 +200,7 @@ sudo apache2ctl configtest     # debe responder: Syntax OK
 sudo systemctl restart apache2
 ```
 
-**4. Verifica** que la directiva se ha aplicado:
 
-```bash
-apache2ctl -t -D DUMP_RUN_CFG | grep -A2 html
-```
 
 ### 2.5 VirtualHost y `ServerName` (recomendado)
 
@@ -331,15 +314,7 @@ Certbot instala el certificado, crea el VirtualHost `:443` y configura la renova
 - Limita los intentos de acceso y activa la autenticación en dos pasos para el administrador.
 - Elimina los plugins y temas que no estés usando: el código desactivado también se puede explotar.
 
-**4. Endurecimiento adicional (opcional).** Cabeceras de seguridad con `mod_headers`:
 
-```apache
-<IfModule mod_headers.c>
-    Header always set X-Content-Type-Options "nosniff"
-    Header always set X-Frame-Options "SAMEORIGIN"
-    Header always set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
-```
 
 ### 4.3 Copias de seguridad
 
@@ -348,34 +323,6 @@ Una copia de seguridad de WordPress son **dos** cosas: la base de datos y los ar
 - **Plugin:** UpdraftPlus o Duplicator, con envío a almacenamiento externo (S3, Drive, FTP).
 - **Script propio** con `mysqldump` + `tar`, guardando fuera del servidor:
 
-```bash
-#!/usr/bin/env bash
-# /usr/local/bin/backup-wordpress.sh
-set -euo pipefail
-FECHA=$(date +%F)
-DESTINO=/var/backups/wordpress
-mkdir -p "$DESTINO"
-
-# Base de datos (credenciales en /root/.my.cnf, con permisos 600)
-mysqldump --defaults-extra-file=/root/.my.cnf --single-transaction \
-  --routines --triggers wordpress | gzip > "$DESTINO/db-$FECHA.sql.gz"
-
-# Archivos
-tar czf "$DESTINO/files-$FECHA.tar.gz" -C /var/www/html .
-
-# Conserva 14 días
-find "$DESTINO" -type f -mtime +14 -delete
-```
-
-```bash
-sudo chmod +x /usr/local/bin/backup-wordpress.sh
-```
-
-Y prográmalo con `cron` (`sudo crontab -e`), por ejemplo a las 03:30:
-
-```
-30 3 * * * /usr/local/bin/backup-wordpress.sh >> /var/log/backup-wordpress.log 2>&1
-```
 
 > Una copia de seguridad **no está hecha hasta que la has restaurado** en un entorno de pruebas. Hazlo al menos una vez.
 
@@ -407,59 +354,25 @@ sudo tail -f /var/log/apache2/wordpress_error.log
 
 ---
 
-## 5. Verificación final (checklist)
 
-Recorre esta lista al terminar; detecta el 90 % de los fallos típicos:
 
-| # | Comprobación | Comando / acción | Resultado esperado |
-|---|---|---|---|
-| 1 | Apache sirve el sitio | `curl -I http://TU_DOMINIO` | `HTTP/1.1 200` o `301` |
-| 2 | No se ve la página de Apache | abrir en navegador | asistente o portada de WordPress |
-| 3 | `wp-config.php` no accesible | `curl -sI http://TU_DOMINIO/wp-config.php \| head -1` | `403 Forbidden` |
-| 4 | Conexión a BD correcta | `mysql -u wordpressuser -p -e "USE wordpress;"` | sin errores |
-| 5 | Enlaces permanentes | crear una entrada y abrirla | carga sin 404 |
-| 6 | Subidas funcionan | subir una imagen | se guarda en `wp-content/uploads` |
-| 7 | Permisos correctos | `sudo find /var/www/html -user root` | no devuelve nada |
-| 8 | Sin errores de PHP | `sudo tail -50 /var/log/apache2/error.log` | sin `PHP Fatal error` |
-| 9 | HTTPS activo | `curl -I https://TU_DOMINIO` | `200` y certificado válido |
-
----
-
-## 6. Solución de problemas
-
-| Síntoma | Causa habitual | Solución |
-|---|---|---|
-| «Error al establecer una conexión con la base de datos» | Credenciales erróneas en `wp-config.php`, servicio parado o `DB_HOST` incorrecto | Revisa `DB_NAME`/`DB_USER`/`DB_PASSWORD`; `sudo systemctl status mysql`; prueba `mysql -u wordpressuser -p` |
-| Se ve la página por defecto de Apache | Existe `/var/www/html/index.html` | `sudo rm /var/www/html/index.html` |
-| Error 404 en entradas y páginas | `mod_rewrite` desactivado, `.htaccess` ausente o `AllowOverride None` | Apartado 2.4 completo; comprueba que `.htaccess` existe y es legible por `www-data` |
-| Error 500 (pantalla en blanco o error del servidor) | Error de sintaxis PHP, permisos, extensión que falta o plugin incompatible | `sudo tail -f /var/log/apache2/error.log`; activa `WP_DEBUG`; renombra `wp-content/plugins` para descartar plugins |
-| Pantalla blanca sin mensaje | Errores de PHP ocultos | `define('WP_DEBUG', true); define('WP_DEBUG_DISPLAY', false); define('WP_DEBUG_LOG', true);` y lee `wp-content/debug.log` |
-| «No se pudo crear el directorio» al instalar un plugin/tema | Permisos o propietario incorrectos, o `FS_METHOD` mal configurado | Reaplica `chown -R www-data:www-data`; usa `define('FS_METHOD','direct')` |
-| Tras subir archivos por SFTP no se puede actualizar | Los archivos nuevos son de tu usuario, no de `www-data` | `sudo chown -R www-data:www-data /var/www/html/` |
-| «Demasiadas redirecciones» | `siteurl`/`home` con dominio o esquema incorrectos, HTTPS mal configurado | Corrige la tabla `wp_options` (`siteurl`, `home`) o las constantes `WP_HOME`/`WP_SITEURL` |
-| Fallan las subidas de archivos grandes | `upload_max_filesize` / `post_max_size` bajos | Ajusta `/etc/php/*/apache2/php.ini` y reinicia Apache |
-| El panel va lentísimo | Sin caché ni OPcache, hosting insuficiente | Plugin de caché (W3TC, WP Super Cache), `php-opcache`, revisa el uso de CPU/RAM |
-| No llega el correo de recuperación de contraseña | Servidor sin MTA o puerto 25 bloqueado | Instala `msmtp`/`postfix` o usa un plugin SMTP (WP Mail SMTP) |
-
----
-
-## 7. Anexo A. Despliegue en XAMPP (entorno local)
+## 5. Anexo A. Despliegue en XAMPP (entorno local)
 
 XAMPP es la forma más rápida de tener un WordPress local para practicar. **No está pensado para producción**: no endurece permisos, no configura TLS y expone phpMyAdmin.
 
-### 7.1 Preparar el entorno
+### 5.1 Preparar el entorno
 
 1. Descarga e instala XAMPP desde [apachefriends.org](https://www.apachefriends.org/).
 2. Inicia **Apache** y **MySQL** desde el Panel de Control.
 3. Comprueba que ambos están en verde; si Apache no arranca, revisa el puerto 80 (lo ocupan IIS, Skype o un Apache del sistema).
 
-### 7.2 Crear la base de datos
+### 5.2 Crear la base de datos
 
 1. Entra en `http://localhost/phpmyadmin`.
 2. Crea la base de datos `wordpress` con cotejamiento `utf8mb4_unicode_ci`.
 3. **Crea un usuario dedicado** (`wpuser` / contraseña propia) con todos los privilegios sobre `wordpress`. Aunque en local puedas usar `root` sin contraseña, crear el usuario te obliga a practicar el mismo flujo que en el servidor y te evita sorpresas al migrar.
 
-### 7.3 Instalar WordPress
+### 5.3 Instalar WordPress
 
 1. Descarga `latest.zip` desde [wordpress.org](https://wordpress.org/download/) y descomprímelo.
 2. Copia la carpeta a `htdocs`:
@@ -477,7 +390,7 @@ XAMPP es la forma más rápida de tener un WordPress local para practicar. **No 
 
 5. Pulsa «Instalar WordPress».
 
-### 7.4 Ajustes específicos de XAMPP que suelen dar problemas
+### 5.4 Ajustes específicos de XAMPP que suelen dar problemas
 
 - **`localhost` vs `127.0.0.1`.** PHP en XAMPP usa el socket de MySQL; si obtienes un error de conexión con `localhost`, prueba con `127.0.0.1:3306`.
 - **Enlaces permanentes.** Si activas «Nombre de la entrada» y obtienes 404, comprueba que XAMPP carga `mod_rewrite` (lo hace por defecto) y que tu `httpd.conf` tiene `AllowOverride All` sobre `htdocs`.
@@ -504,7 +417,7 @@ wp search-replace 'http://localhost/wordpress' 'https://TU_DOMINIO' --all-tables
 
 ---
 
-## 8. Anexo B. Despliegue con Docker Compose
+## 6. Anexo B. Despliegue con Docker Compose
 
 Instalar docker en AWS:
 
@@ -542,7 +455,7 @@ Docker Compose permite levantar WordPress + base de datos en un solo comando, de
 
 > **Nota:** hoy se usa `docker compose` (v2, con espacio). El antiguo `docker-compose` está en desuso.
 
-### 8.1 Crear el archivo `.env`
+### 6.1 Crear el archivo `.env`
 
 Las contraseñas se definen **una sola vez** y las leen tanto WordPress como MySQL, de modo que no puedan desincronizarse:
 
@@ -554,7 +467,7 @@ DB_ROOT_PASSWORD=CAMBIA_ESTA_OTRA_CLAVE
 ```
 
 
-### 8.2 Crear `docker-compose.yml`
+### 6.2 Crear `docker-compose.yml`
 
 ```yaml
 services:
@@ -603,7 +516,7 @@ volumes:
 - **Volúmenes.** `db_data` guarda la base de datos y `wordpress_data` todo `/var/www/html` (núcleo, temas, plugins y subidas). Si no montas el volumen de WordPress, cada vez que se recree el contenedor pierdes el sitio.
 - **Puerto `8088`.** Se publica en el host para no chocar con un Apache local en el 80.
 
-### 8.3 Arrancar
+### 6.3 Arrancar
 
 ```bash
 mkdir -p ~/wordpress-docker && cd ~/wordpress-docker
@@ -613,12 +526,12 @@ docker compose ps          # ambos servicios deben estar "running"/"healthy"
 docker compose logs -f wordpress
 ```
 
-### 8.4 Acceder y terminar la instalación
+### 6.4 Acceder y terminar la instalación
 
 1. Abre `http://localhost:8088`.
 2. Completa el asistente (la base de datos ya existe y ya tiene su usuario: **no** hay que crearlos a mano).
 
-### 8.5 Detener, reiniciar y destruir
+### 6.5 Detener, reiniciar y destruir
 
 - Detener y eliminar los contenedores, **conservando los datos** en los volúmenes:
 
@@ -646,7 +559,7 @@ docker compose exec db sh -c 'exec mysqldump -u root -p"$MYSQL_ROOT_PASSWORD" "$
 
 > **Aviso importante:** si cambias las contraseñas del `.env` **después** del primer arranque, la base de datos ya creada conservará las antiguas (las variables `MYSQL_*` solo se aplican al inicializar el volumen vacío). Para empezar de cero, `docker compose down -v` y vuelve a levantarlo.
 
-### 8.6 Notas para un despliegue real con Docker
+### 6.6 Notas para un despliegue real con Docker
 
 - Añade un *reverse proxy* (Traefik, Caddy o Nginx) delante para gestionar TLS; entonces necesitarás `WORDPRESS_CONFIG_EXTRA` para indicar `WP_HOME`/`WP_SITEURL` y, si hay proxy, `X-Forwarded-Proto`.
 - Limita los recursos (`deploy.resources.limits`) y ajusta los límites de PHP con un `php.ini` propio montado en el contenedor.
