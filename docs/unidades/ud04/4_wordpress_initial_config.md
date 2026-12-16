@@ -21,6 +21,7 @@ Una vez que WordPress está instalado, es importante realizar algunos ajustes b�
 
 1. Ve a "Ajustes > Generales".
 2. Completa los siguientes campos:
+
    - **Título del sitio**: Define el nombre visible de tu sitio web.
    - **Descripción corta**: Una breve descripción o lema del sitio.
    - **Dirección de WordPress (URL)** y **Dirección del sitio (URL)**: Verifica que ambas sean correctas.

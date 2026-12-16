@@ -21,12 +21,12 @@ nav:
     - UD3 - Anexo B: unidades/anexo_a_errores_frecuentes.md
     - UD4 - Instalación de WordPress: unidades/ud04/1_wordpress_installation_debian.md
     - UD4 - Sistema de Archivos: unidades/ud04/2_wordpress_file_system.md
-    - UD4 - Configuración inicial: unidades/ud04/3_wordpress_initial_configuration.md
-    - UD4 - Crons: unidades/ud04/4_wordpress_crons.md
-    - UD4 - Actualizaciones: unidades/ud04/5_wordpress_updates.md
+    - UD4 - Configuración inicial: unidades/ud04/4_wordpress_initial_config.md
+    - UD4 - Crons: unidades/ud04/5_wordpress_crons_jobs.md
+    - UD4 - Actualizaciones: unidades/ud04/5_wordpress_update_system.md
     - UD4 - Estructura de Base de Datos: unidades/ud04/6_wordpress_database_structure.md
-    - UD4 - Requisitos hardware: unidades/ud04/7_wordpress_hardware_requirements.md
-    - UD4 - Licenciamiento: unidades/ud04/8_wordpress_licensing.md
+    - UD4 - Requisitos hardware: unidades/ud04/8_wordpress_hardware_requirements.md
+    - UD4 - Licenciamiento: unidades/ud04/9_wordpress_licensing.md
 
 
 
