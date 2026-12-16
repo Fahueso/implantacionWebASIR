@@ -77,18 +77,7 @@ Guarda los cambios haciendo clic en "Guardar cambios".
 ## 6. **Seguridad Básica**
 
 1. Cambia el nombre de usuario predeterminado "admin" si lo usaste durante la instalación.
-
-
 2. Mantén WordPress, los temas y los plugins actualizados desde el panel de administración.
 
 ---
 
-## 7. **Pruebas Iniciales del Sitio**
-
-1. Asegúrate de que las páginas principales (Inicio, Contacto, etc.) estén configuradas correctamente.
-2. Si usas un plugin para formularios de contacto, verifica su funcionamiento tras instalarlo y configurarlo.
-3. Revisa la apariencia del sitio en diferentes dispositivos (escritorio, tablet, móvil).
-
----
-
-Con estos ajustes iniciales, tu sitio WordPress estará listo para empezar a recibir contenido y ser personalizado según tus necesidades.

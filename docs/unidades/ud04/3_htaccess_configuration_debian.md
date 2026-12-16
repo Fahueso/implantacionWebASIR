@@ -1,5 +1,5 @@
 
-# Configuración de `.htaccess` en Debian
+# Configuración de `.htaccess` en Debian (No va para examen)
 
 El archivo `.htaccess` es un archivo de configuración utilizado por el servidor web Apache para gestionar diversas configuraciones específicas a nivel de directorio. 
 

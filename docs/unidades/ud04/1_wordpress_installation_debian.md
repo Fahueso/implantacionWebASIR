@@ -1,4 +1,4 @@
-# Tema 1. Instalación de WordPress en un servidor Debian
+# Tema 1. Instalación de WordPress
 
 Instalación de WordPress sobre un servidor Debian con la pila **Apache + PHP + MySQL/MariaDB** ya instalada. Se incluyen además dos anexos con las alternativas habituales de desarrollo: **XAMPP** (local en Windows/Linux) y **Docker Compose** (entorno reproducible).
 **Si usas AWS ponlo en una t3.medium.**

@@ -35,7 +35,14 @@ Este sitio recoge el material didáctico completo del módulo de **Implantación
 | UD3 | [Inserción de Registros mediante Sentencias Preparadas](unidades/ud03e.md) |
 | UD3 | [Modificación y Eliminación de Registros](unidades/ud03f.md) |
 | UD3 | [Consultas Multitabla y JOIN](unidades/ud03g.md) |
-| UD3 | [Gestión de Credenciales y Configuración](unidades/ud03h.md) |
+| UD4 | [Instalación Wordpress](unidades/ud04/1_wordpress_installation_debian.md) |
+| UD4 | [Sistema de archivos](unidades/ud04/2_wordpress_file_system.md) |
+| UD4 | [Configuración inicial](unidades/ud04/4_wordpress_initial_config.md) |
+| UD4 | [Sistema de crons](unidades/ud04/5_wordpress_cron_jobs.md) |
+| UD4 | [Actualizaciones](unidades/ud04/6_wordpress_update_system_with_sql.md) |
+| UD4 | [Estructura de la BD](unidades/ud04/7_wordpress_database_structure.md) |
+| UD4 | [Requisitos hardware](unidades/ud04/8_wordpress_hardware_requirements.md) |
+| UD4 | [Licencias](unidades/ud04/9_wordpress_licensing.md) |
 
 
 
